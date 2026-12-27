@@ -139,6 +139,7 @@ blockquote{border-left:none!important;padding-left:0!important}
 </style>
 <link rel="stylesheet" href="a11y.css"/>
 <link rel="stylesheet" href="rdot-updates.css"/>
+<link rel="stylesheet" href="rdot-tabs.css"/>
 <script src="a11y.js" defer></script>
 </head>
 <body>
@@ -268,20 +269,6 @@ blockquote{border-left:none!important;padding-left:0!important}
 </section>
 
 <!-- ══ WORKSTREAM TABS ══ -->
-<style>
-.ws-tabs{position:sticky;top:58px;z-index:200;background:rgba(255,255,255,0.97);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:28px 0}
-.ws-tabs .container{display:flex}
-.ws-track{position:relative;display:inline-flex;padding:5px;border-radius:16px;background:#EEF1F5;border:1px solid #C9CED6;box-shadow:inset 0 2px 6px rgba(12,12,12,0.14)}
-.ws-indicator{position:absolute;top:5px;bottom:5px;left:5px;width:0;border-radius:11px;background:#004e7c;box-shadow:0 2px 6px rgba(0,78,124,0.35),inset 0 1px 0 rgba(255,255,255,0.18);transition:left .28s ease,width .28s ease;z-index:0}
-.ws-tab{position:relative;z-index:1;appearance:none;background:transparent;border:0;border-radius:11px;padding:12px 26px;margin:0;cursor:pointer;font-family:'Montserrat',sans-serif;font-size:11px;font-weight:700;letter-spacing:0.16em;text-transform:uppercase;color:#004e7c;transition:color .2s,background .2s}
-.ws-tab[aria-selected="false"]:hover{background:rgba(0,78,124,0.07)}
-.ws-tab[aria-selected="true"]{color:#fff}
-.ws-track:not(.has-indicator) .ws-tab[aria-selected="true"]{background:#004e7c}
-.ws-tab:focus-visible{outline:2px solid #fedb00;outline-offset:2px}
-.ws-panel[hidden]{display:none}
-@media(max-width:768px){.ws-tabs{padding:24px 0}.ws-track{display:flex;width:100%;padding:4px}.ws-indicator{top:4px;bottom:4px}.ws-tab{flex:1 1 0;font-size:10px;letter-spacing:0.06em;padding:11px 8px;white-space:nowrap}}
-@media(max-width:360px){.ws-tab{font-size:9px;letter-spacing:0.02em;padding:10px 6px}}
-</style>
 <div class="ws-tabs">
   <div class="container">
     <div class="ws-track" role="tablist" aria-label="Case study workstreams">
@@ -347,7 +334,7 @@ blockquote{border-left:none!important;padding-left:0!important}
 
 <!-- ══ BRAND PHOTO FULL-WIDTH ══ -->
 <div style="width:100%;line-height:0;">
-  <img loading="lazy" decoding="async" src="EHE-photo.png" alt="EHE Health photography direction" style="width:100%;display:block;object-fit:cover;"/>
+  <img loading="lazy" decoding="async" src="EHE-photo.png" width="2500" height="1600" alt="EHE Health photography direction" style="width:100%;height:auto;display:block;object-fit:cover;"/>
 </div>
 
 <!-- ══ PRODUCT ══ -->
@@ -392,7 +379,7 @@ blockquote{border-left:none!important;padding-left:0!important}
 
 <!-- ══ MARKETING SITE IMAGE ══ -->
 <div class="container">
-  <img loading="lazy" decoding="async" src="EHE-Marketing site.png?v=2" alt="EHE marketing site redesign" style="width:100%;display:block;margin-top:0;"/>
+  <img loading="lazy" decoding="async" src="EHE-Marketing site.png?v=2" width="1600" height="3948" alt="EHE marketing site redesign" style="width:100%;height:auto;display:block;margin-top:0;"/>
 </div>
 
 <!-- ══ BRAND OUTCOMES ══ -->
@@ -885,7 +872,7 @@ blockquote{border-left:none!important;padding-left:0!important}
 
 <!-- ══ WEBAPP IMAGE ══ -->
 <div class="container">
-  <img loading="lazy" decoding="async" src="EHE-Webapp.png?v=2" alt="EHE myEHE web application" style="width:100%;display:block;margin-top:0;"/>
+  <img loading="lazy" decoding="async" src="EHE-Webapp.png?v=2" width="1600" height="5748" alt="EHE myEHE web application" style="width:100%;height:auto;display:block;margin-top:0;"/>
 </div>
 
 <!-- ══ PRODUCT OUTCOMES ══ -->
@@ -972,32 +959,8 @@ blockquote{border-left:none!important;padding-left:0!important}
   }, { threshold: 0.07 });
   document.querySelectorAll('.fade-up').forEach(function(el){ observer.observe(el); });
 
-  // Workstream tabs
+  // Show the IA diagram in the Brand tab too, focused on the public website
   (function(){
-    var tabs=[].slice.call(document.querySelectorAll('.ws-tab'));
-    var bar=document.querySelector('.ws-tabs');
-    var hashes={'tab-brand':'#build-brand','tab-product':'#build-product'};
-    var track=document.querySelector('.ws-track'), ind=document.querySelector('.ws-indicator');
-    function place(tab){ if(!ind) return; ind.style.left=tab.offsetLeft+'px'; ind.style.width=tab.offsetWidth+'px'; }
-    function show(tab,scroll){
-      tabs.forEach(function(t){
-        var on=t===tab;
-        t.setAttribute('aria-selected',on);
-        t.tabIndex=on?0:-1;
-        document.getElementById(t.getAttribute('aria-controls')).hidden=!on;
-      });
-      place(tab);
-      if(history.replaceState) history.replaceState(null,'',hashes[tab.id]);
-      if(scroll && window.scrollY>bar.offsetTop) window.scrollTo(0,bar.offsetTop);
-    }
-    tabs.forEach(function(t,i){
-      t.addEventListener('click',function(){show(t,true)});
-      t.addEventListener('keydown',function(e){
-        var n=e.key==='ArrowRight'?tabs[(i+1)%tabs.length]:e.key==='ArrowLeft'?tabs[(i-1+tabs.length)%tabs.length]:null;
-        if(n){e.preventDefault();n.focus();show(n,false);}
-      });
-    });
-    // Show the IA diagram in the Brand tab too, focused on the public website
     var ia=document.getElementById('ia'), mkt=document.getElementById('product');
     if(ia && mkt){
       var c=ia.cloneNode(true);
@@ -1006,26 +969,9 @@ blockquote{border-left:none!important;padding-left:0!important}
       mkt.parentNode.insertBefore(c, mkt);
       c.querySelectorAll('.fade-up').forEach(function(el){ el.classList.remove('visible'); observer.observe(el); });
     }
-    if(nav) bar.style.top=nav.offsetHeight+'px';
-    if(ind){
-      ind.style.transition='none';
-      place(document.querySelector('.ws-tab[aria-selected="true"]'));
-      track.classList.add('has-indicator');
-      requestAnimationFrame(function(){ ind.style.transition=''; });
-      window.addEventListener('resize',function(){ place(document.querySelector('.ws-tab[aria-selected="true"]')); });
-      if(document.fonts&&document.fonts.ready) document.fonts.ready.then(function(){ place(document.querySelector('.ws-tab[aria-selected="true"]')); });
-    }
-    // Product is the default tab. The menu link sets the tab: #build-product
-    // from Experience Design, #build-brand from Brand Development.
-    function fromHash(){
-      if(location.hash==='#build-brand') show(document.getElementById('tab-brand'),false);
-      else if(location.hash==='#build-product') show(document.getElementById('tab-product'),false);
-    }
-    window.addEventListener('hashchange',fromHash);
-    if(location.hash) fromHash();
-    else if(history.replaceState) history.replaceState(null,'','#build-product');
   })();
 })();
 </script>
+<script src="rdot-tabs.js"></script>
 </body>
 </html>

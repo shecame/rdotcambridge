@@ -35,13 +35,16 @@
      back, or forward, and a link to the page you are on goes to the top. */
   function toTop(){ window.scrollTo({ top: 0, left: 0, behavior: 'instant' }); }
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
-  window.addEventListener('pageshow', function(e){ if (e.persisted) toTop(); });
+  /* A case study tab has its own landing spot: see rdot-tabs.js */
+  function tabLink(hash){ return /^#build-(product|brand)$/.test(hash) && !!document.querySelector('.ws-tabs'); }
+  window.addEventListener('pageshow', function(e){ if (e.persisted && !tabLink(location.hash)) toTop(); });
 
   function pageKey(path){ return path.replace(/\.html$/, '').replace(/\/(index)?$/, '/'); }
   document.addEventListener('click', function(e){
     var a = e.target.closest('a[href]');
     if (!a || a.target === '_blank' || (a.getAttribute('href') || '').charAt(0) === '#') return;
     if (a.origin !== location.origin || pageKey(a.pathname) !== pageKey(location.pathname)) return;
+    if (tabLink(a.hash)) return;
     /* Same page: let the menu close and any tab switch first, then go to the top */
     setTimeout(toTop, 0);
   });
