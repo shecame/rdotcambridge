@@ -4,8 +4,92 @@
     {
       "name": "portfolio",
       "runtimeExecutable": "ruby",
-      "runtimeArgs": ["-e", "require 'webrick'; s=WEBrick::HTTPServer.new(:Port=>8765,:DocumentRoot=>'/Users/rashetdacambridge/Documents/Git'); trap('INT'){s.shutdown}; s.start"],
+      "runtimeArgs": [
+        "-e",
+        "require 'webrick'; s=WEBrick::HTTPServer.new(:Port=>8765,:DocumentRoot=>'/Users/rashetdacambridge/Documents/Git'); trap('INT'){s.shutdown}; s.start"
+      ],
       "port": 8765
+    },
+    {
+      "name": "portfolio-check",
+      "runtimeExecutable": "ruby",
+      "runtimeArgs": [
+        "-e",
+        "require 'webrick'; s=WEBrick::HTTPServer.new(:Port=>8767,:BindAddress=>'127.0.0.1',:DocumentRoot=>'/private/tmp/claude-501/-Users-rashetdacambridge-Documents-Git/418e8e85-16c2-4caf-a6bc-216f9307fa41/scratchpad'); trap('INT'){s.shutdown}; s.start"
+      ],
+      "port": 8767
+    },
+    {
+      "name": "portfolio-mirror",
+      "runtimeExecutable": "ruby",
+      "runtimeArgs": [
+        "-e",
+        "require 'webrick'; s=WEBrick::HTTPServer.new(:Port=>8766,:BindAddress=>'127.0.0.1',:DocumentRoot=>'/private/tmp/claude-501/-Users-rashetdacambridge-Documents-Git/9e18f499-cd87-4aa6-8e74-204562105389/scratchpad/site'); trap('INT'){s.shutdown}; s.start"
+      ],
+      "port": 8766
+    },
+    {
+      "name": "portfolio-alt",
+      "runtimeExecutable": "ruby",
+      "runtimeArgs": [
+        "-e",
+        "require 'webrick'; s=WEBrick::HTTPServer.new(:Port=>8768,:BindAddress=>'127.0.0.1',:DocumentRoot=>'/private/tmp/claude-501/-Users-rashetdacambridge-Documents-Git/56b3e468-ec45-41a9-9126-5433fc18516e/scratchpad/site'); trap('INT'){s.shutdown}; s.start"
+      ],
+      "port": 8768
+    },
+    {
+      "name": "portfolio-preview",
+      "runtimeExecutable": "ruby",
+      "runtimeArgs": [
+        "-e",
+        "require 'webrick'; s=WEBrick::HTTPServer.new(:Port=>8769,:BindAddress=>'127.0.0.1',:DocumentRoot=>'/private/tmp/claude-501/-Users-rashetdacambridge-Documents-Git/8ea21f29-9324-48ef-86a5-02e61cf07fe9/scratchpad/site'); trap('INT'){s.shutdown}; s.start"
+      ],
+      "port": 8769
+    },
+    {
+      "name": "portfolio-avlino",
+      "runtimeExecutable": "ruby",
+      "runtimeArgs": [
+        "-e",
+        "require 'webrick'; s=WEBrick::HTTPServer.new(:Port=>8770,:BindAddress=>'127.0.0.1',:DocumentRoot=>'/private/tmp/claude-501/-Users-rashetdacambridge-Documents-Git/4c0e6cf4-d49b-4a39-84c1-477c1268ad7c/scratchpad/site'); trap('INT'){s.shutdown}; s.start"
+      ],
+      "port": 8770
+    },
+    {
+      "name": "portfolio-session",
+      "runtimeExecutable": "ruby",
+      "runtimeArgs": [
+        "-e",
+        "require 'webrick'; s=WEBrick::HTTPServer.new(:Port=>8771,:BindAddress=>'127.0.0.1',:DocumentRoot=>'/private/tmp/claude-501/-Users-rashetdacambridge-Documents-Git/66d842dc-abf7-4e7e-b1d9-1c4a64f5f634/scratchpad/site'); trap('INT'){s.shutdown}; s.start"
+      ],
+      "port": 8771
+    },
+    {
+      "name": "portfolio-home",
+      "runtimeExecutable": "ruby",
+      "runtimeArgs": [
+        "-e",
+        "require 'webrick'; s=WEBrick::HTTPServer.new(:Port=>8772,:BindAddress=>'127.0.0.1',:DocumentRoot=>'/private/tmp/claude-501/-Users-rashetdacambridge-Documents-Git/571df6c2-c39e-4ba6-8f2a-ba9395da2502/scratchpad/site'); trap('INT'){s.shutdown}; s.start"
+      ],
+      "port": 8772
+    },
+    {
+      "name": "portfolio-review",
+      "runtimeExecutable": "ruby",
+      "runtimeArgs": [
+        "-e",
+        "require 'webrick'; s=WEBrick::HTTPServer.new(:Port=>8773,:BindAddress=>'127.0.0.1',:DocumentRoot=>'/private/tmp/claude-501/-Users-rashetdacambridge--claude-spares-spare-N05ZIl/4e18b3c5-18ab-4ca1-be83-8d24b0d6a4f6/scratchpad/site'); trap('INT'){s.shutdown}; s.start"
+      ],
+      "port": 8773
+    },
+    {
+      "name": "portfolio-before",
+      "runtimeExecutable": "ruby",
+      "runtimeArgs": [
+        "-e",
+        "require 'webrick'; s=WEBrick::HTTPServer.new(:Port=>8774,:BindAddress=>'127.0.0.1',:DocumentRoot=>'/private/tmp/claude-501/-Users-rashetdacambridge--claude-spares-spare-N05ZIl/4e18b3c5-18ab-4ca1-be83-8d24b0d6a4f6/scratchpad/before'); trap('INT'){s.shutdown}; s.start"
+      ],
+      "port": 8774
     }
   ]
 }

@@ -165,31 +165,8 @@
 /* 2 x 2 matrix */
 
 
-/* Team */
-.team-list{list-style:none;padding:0;margin:0}
-.team-list li{font-family:'PT Sans',sans-serif;font-size:15px;color:var(--ink-mid);line-height:1.55;padding:0 0 12px 20px;position:relative}
-.team-list li:last-child{padding-bottom:0}
-.team-list li::before{content:'';position:absolute;left:0;top:9px;width:7px;height:7px;border-radius:50%;background:var(--ink)}
-.team-list b{font-family:'Montserrat',sans-serif;font-size:12.5px;font-weight:800;letter-spacing:0.04em;color:var(--ink)}
-/* Prioritization and Structure steps */
-.ps-step{margin-top:64px;padding-top:40px;border-top:1px solid var(--border)}
-.ps-lockup{display:flex;align-items:center;gap:16px;margin-bottom:20px}
-.ps-num{font-family:'Montserrat',sans-serif;font-size:40px;font-weight:800;color:var(--blue);line-height:1;letter-spacing:-0.02em;padding-right:16px;border-right:1px solid var(--border)}
-.ps-title{font-family:'Montserrat',sans-serif;font-size:40px;font-weight:400;letter-spacing:-0.02em;line-height:1;text-transform:none;color:#004e7c;margin:0}
-.ps-row{display:block}
-.ps-row .ps-media{margin-top:24px}
-.ps-media{margin:0;border:1px solid var(--border);background:#fff;aspect-ratio:1.72/1;overflow:hidden}
-.ps-media img{display:block;width:100%;height:100%;object-fit:cover;mix-blend-mode:normal}
-.ps-contain img{object-fit:contain}
-.ps-text p,.ps-lede{font-family:'PT Sans',sans-serif;font-size:16px;color:var(--ink-mid);line-height:1.75;margin:0 0 20px;max-width:760px}
-.ps-text p:last-child{margin-bottom:0}
-.ps-lede{margin:0}
-@media(max-width:768px){.ps-step{margin-top:48px;padding-top:32px}}
 /* Website sitemap, pill tree */
-.sm-band{background:var(--surface);padding:80px 0}
-.sm-site-band{background:#fff;padding:80px 0}
-.sm-site{margin:0 auto;max-width:1000px;border:1px solid var(--border);background:#fff;line-height:0}
-.sm-site img{display:block;width:100%;height:auto}
+.pv-sitemap{background:var(--surface);border:1px solid #C9CED6;border-radius:10px;padding:56px 24px 40px}
 .sm-scroll{overflow-x:auto;padding:4px 0 8px;-webkit-overflow-scrolling:touch}
 .sm{min-width:840px;--gap:12px;--w:calc(100% - 60px);--bl:55px;--br:calc(var(--w) * 0.07092);--drop:18px;--navy:#18406F;--line:#B5B5B0}
 .sm-num{flex-shrink:0;width:28px;height:28px;border-radius:50%;background:#fff;color:var(--navy);display:flex;align-items:center;justify-content:center;font-family:'Montserrat',sans-serif;font-size:10px;font-weight:800}
@@ -236,60 +213,6 @@
 .k-ring{width:14px;height:14px;border-radius:50%;border:2px solid #4A4A4A;background:#fff;margin:0 7px}
 .k-ring.is-light{border-color:#C9C9C4}
 
-/* PortFlow IA, pill tree */
-.ia3-scroll{overflow-x:auto;background:#fff;padding:32px 48px 28px;-webkit-overflow-scrolling:touch}
-.ia3{min-width:760px;position:relative;--ia-yellow:#FCDA0E;--ia-pale:#FDF0A6;--ia-tan:#CDBB9C;--ia-cyan:#00ABCF;--ia-line:#B5B5B0;--col:calc((100% - 40px)/5.4);--gap:10px;--drop:18px}
-.ia3-num{flex-shrink:0;width:26px;height:26px;border-radius:50%;background:#fff;color:#8A8A86;display:flex;align-items:center;justify-content:center;font-family:'Montserrat',sans-serif;font-size:6.5px;font-weight:600}
-/* Home sits over the first column so its line drops straight onto the bar */
-.ia3-home{display:flex;align-items:center;gap:10px;width:104px;margin-left:calc(var(--col) / 2 - 52px);background:#000;color:#fff;border-radius:22px;padding:4px 12px 4px 4px;position:relative;box-sizing:border-box}
-.ia3-home .ia3-name{flex:1;text-align:center;font-family:'Montserrat',sans-serif;font-size:9.5px;font-weight:800;line-height:1.25}
-.ia3-home::after{content:'';position:absolute;left:50%;top:100%;height:var(--drop);border-left:1.5px solid var(--ia-line)}
-.ia3-cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) minmax(0,1.4fr);gap:var(--gap);margin-top:calc(var(--drop) * 2);position:relative;align-items:start}
-.ia3-cols::before{content:'';position:absolute;top:calc(var(--drop) * -1);left:calc(var(--col) / 2);right:calc(var(--col) * 0.9);border-top:1.5px solid var(--ia-line)}
-.ia3-col{position:relative}
-.ia3-col::before{content:'';position:absolute;left:50%;top:calc(var(--drop) * -1);height:var(--drop);border-left:1.5px solid var(--ia-line)}
-.ia3-pill{display:flex;align-items:center;background:var(--ia-yellow);border-radius:20px;padding:4px 8px 4px 4px;min-height:36px;position:relative;z-index:1;box-sizing:border-box}
-.ia3-pill .ia3-name{flex:1;text-align:center;font-family:'Montserrat',sans-serif;font-size:9.5px;font-weight:800;color:#0C0C0C;line-height:1.25}
-.ia3-pill.is-later{background:#E6E6E3}
-.ia3-pill.is-later .ia3-name{color:#8A8A86;font-weight:600}
-.ia3-pill.is-later .ia3-num{color:#B5B5B0}
-.ia3-pill.is-ext{border:1.5px solid #0C0C0C}
-.ia3-home,.ia3-pill{height:36px;min-height:36px}
-.ia3-arrow{display:inline-block;margin-left:4px;font-size:10px;font-weight:700;color:#0C0C0C;vertical-align:1px}
-/* Tree: every item draws its own piece of the spine, so lines always meet */
-.ia3-l2,.ia3-l3{list-style:none;margin:0;position:relative;width:max-content}
-.ia3-l2{margin-left:17px;padding:0 0 0 16px}
-.ia3-l2::before{content:'';position:absolute;left:0;top:0;height:10px;border-left:1.5px solid var(--ia-line)}
-.ia3-l2{padding-top:10px}
-.ia3-l2>li,.ia3-l3>li{position:relative;padding:4px 0;display:grid;grid-template-columns:28px auto;align-items:center}
-.ia3-l2>li::after{content:'';position:absolute;left:-16px;top:0;bottom:0;border-left:1.5px solid var(--ia-line)}
-.ia3-l2>li:last-child::after{bottom:auto;height:18px}
-.ia3-l2>li::before{content:'';position:absolute;left:-16px;top:18px;width:16px;border-top:1.5px solid var(--ia-line)}
-.ia3-l3{grid-column:1/-1;margin-left:14px;padding:0 0 0 14px}
-.ia3-l3::before{content:'';position:absolute;left:0;top:-4px;height:4px;border-left:1.5px solid var(--ia-line)}
-.ia3-l3>li::after{content:'';position:absolute;left:-14px;top:0;bottom:0;border-left:1.5px solid var(--ia-line)}
-.ia3-l3>li:last-child::after{bottom:auto;height:18px}
-.ia3-l3>li::before{content:'';position:absolute;left:-14px;top:18px;width:14px;border-top:1.5px solid var(--ia-line)}
-.ia3-dot{flex-shrink:0;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Montserrat',sans-serif;font-size:6.5px;font-weight:600;color:#3A3A3A}
-.ia3-dot-2{background:var(--ia-tan)}
-.ia3-dot-3{background:var(--ia-cyan);color:#fff}
-.ia3-txt{font-family:'Montserrat',sans-serif;font-size:10px;font-weight:700;color:#0C0C0C;white-space:nowrap}
-.ia3-txt::before{content:'';display:inline-block;width:8px;border-top:1.5px solid #0C0C0C;vertical-align:middle;margin:0 5px 2px 4px}
-.ia3-col:last-child .ia3-l2{width:auto}
-.ia3-col:last-child .ia3-txt{white-space:normal;line-height:1.3}
-.ia3-col:last-child>.ia3-pill{width:calc(100% / 1.4)}
-.ia3-col:last-child::before{left:calc(100% / 2.8)}
-.ia3-col:last-child .ia3-l2>li{grid-template-columns:28px 1fr}
-.ia3-legend{position:absolute;right:0;bottom:0;border:1px solid var(--border);background:#fff;padding:8px 14px 10px;min-width:320px}
-.ia3-legend p{font-family:'Montserrat',sans-serif;font-size:8.5px;font-weight:800;letter-spacing:0.16em;text-transform:uppercase;color:#0C0C0C;margin:0 0 10px;padding-bottom:8px;border-bottom:1px solid #0C0C0C}
-.ia3-legend-row{display:flex;justify-content:space-between;gap:16px}
-.ia3-legend-row span{display:flex;flex-direction:column;align-items:center;gap:5px;font-family:'PT Sans',sans-serif;font-size:9.5px;color:#3A3A3A}
-.ia3-legend-row i{display:block}
-.lg-pill{width:42px;height:12px;border-radius:8px;background:#FCDA0E}
-.lg-later{width:42px;height:12px;border-radius:8px;background:#E6E6E3}
-.lg-dot2,.lg-dot3{width:14px;height:14px;border-radius:50%;background:#CDBB9C}
-.lg-dot3{background:#00ABCF}
-.lg-ext{width:42px;height:14px;border-radius:8px;background:#FCDA0E;border:1.5px solid #0C0C0C;font-style:normal;font-size:9px;line-height:11px;text-align:center;font-weight:700}
 
 /* Research methods */
 .methods{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border);border:1px solid var(--border)}
@@ -329,6 +252,53 @@
   .av-hero-cell{padding:32px 20px}.av-hero-num{font-size:40px}
 }
 @media(max-width:768px){.m-stack{grid-template-columns:1fr!important;gap:32px!important}}
+/* Text links and the matching text button */
+.av-sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+.ext-row{margin:40px 0 0}
+#identity .id-row-stack{padding-bottom:0}
+.ext-row-product{margin-top:32px}
+.proto-btn{position:relative;display:inline-flex;align-items:center;gap:10px;padding:14px 22px;background:#fedb00;color:var(--ink);font-family:'Montserrat',sans-serif;font-size:12px;font-weight:700;letter-spacing:0.08em;line-height:1.65;text-transform:uppercase;text-decoration:none;border-radius:4px;transition:background .2s,color .2s}
+.proto-btn:hover{background:var(--ink);color:#fff}
+.proto-btn:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.pv-tab:focus-visible,.ps-marker:focus-visible,.ps-arrow:focus-visible{outline:2px solid #004e7c;outline-offset:4px}
+
+/* Marketing site page viewer */
+.pv{margin-top:72px}
+.pv-tabs{display:flex;gap:36px;border-bottom:1px solid var(--border);margin-bottom:32px}
+.pv-tab{appearance:none;background:none;border:0;border-bottom:3px solid transparent;margin:0 0 -1px;padding:14px 0 12px;cursor:pointer;font-family:'Montserrat',sans-serif;font-size:12px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;white-space:nowrap;color:var(--ink-mid);transition:color .2s,border-color .2s}
+.pv-tab:hover{color:#004e7c}
+.pv-tab[aria-selected="true"]{color:#004e7c;border-bottom-color:#004e7c}
+.pv-panel[hidden]{display:none}
+.pv-frame{border:1px solid #C9CED6;border-radius:10px;overflow:hidden;background:#fff}
+.pv-bar{box-sizing:border-box;height:36px;display:flex;align-items:center;gap:7px;padding:0 14px;background:#EEF1F5;border-bottom:1px solid #C9CED6}
+.pv-bar i{width:10px;height:10px;border-radius:50%;background:#B4BBC6}
+.pv-screen img{display:block;width:100%;height:auto;mix-blend-mode:normal}
+
+/* Prioritization slider: 01 Group, 02 Vote */
+.ps-slider{margin:48px 0}
+.ps-controls{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:36px}
+.ps-markers,.ps-arrows{display:flex;gap:10px}
+.ps-marker,.ps-arrow{appearance:none;width:44px;height:44px;padding:0;border-radius:50%;border:1px solid #8A94A3;background:#fff;color:#004e7c;display:flex;align-items:center;justify-content:center;cursor:pointer;font-family:'Montserrat',sans-serif;font-size:12px;font-weight:700;transition:background .2s,color .2s,border-color .2s}
+.ps-marker:hover,.ps-arrow:not([aria-disabled="true"]):hover{border-color:#004e7c;background:#EEF1F5}
+.ps-marker[aria-current="true"]{background:#004e7c;border-color:#004e7c;color:#fff}
+.ps-arrow[aria-disabled="true"]{opacity:.4;cursor:default}
+.ps-viewport{overflow:hidden}
+.ps-viewport:focus-visible{outline:2px solid #004e7c;outline-offset:8px}
+.ps-track{display:flex;align-items:stretch;transition:transform .4s ease}
+.ps-slide{flex:0 0 100%;min-width:0;box-sizing:border-box;visibility:hidden;transition:visibility 0s linear .4s}
+.ps-slide.is-active{visibility:visible;transition-delay:0s}
+.ps-media{margin:0;border:1px solid var(--border);background:#fff;aspect-ratio:1.72/1;overflow:hidden}
+.ps-media img{display:block;width:100%;height:100%;object-fit:cover;mix-blend-mode:normal}
+@media(max-width:768px){
+  .pv{margin-top:48px}
+  .pv-tabs{flex-wrap:wrap;gap:0 24px;margin-bottom:20px}
+  .pv-sitemap{padding:32px 16px 24px}
+  .pv-tab{font-size:10.5px;letter-spacing:0.03em}
+  .pv-bar{height:26px;padding:0 10px;gap:5px}.pv-bar i{width:7px;height:7px}
+  .ps-slider{margin:32px 0}.ps-controls{margin-bottom:28px}
+  .ps-media{height:440px;aspect-ratio:auto;overflow-x:auto;-webkit-overflow-scrolling:touch}.ps-media img{width:auto;max-width:none}
+}
+@media(max-width:360px){.pv-tab{font-size:9.5px;letter-spacing:0}}
 </style>
 <link rel="stylesheet" href="a11y.css"/>
 <link rel="stylesheet" href="rdot-updates.css"/>
@@ -488,7 +458,7 @@
 <section class="cs-summary" aria-label="Brand summary">
   <div class="container">
     <div class="cs-summary-grid">
-      <div class="cs-summary-item"><p class="cs-summary-label">Role and team</p><p>Art Director and Experience Design Lead. I created the foundational brand elements and rules, and a designer expanded them into the full system and its applications. Worked with Avlino leadership through five brand working sessions.</p></div>
+      <div class="cs-summary-item"><p class="cs-summary-label">Role and team</p><p>Art Director and Experience Design Lead. I designed the core identity and wrote the rules for using it. A designer I directed extended it into the full system and its applications. Worked with Avlino leadership through five brand working sessions.</p></div>
       <div class="cs-summary-item"><p class="cs-summary-label">Decision</p><p>Design the brand and the product as one system, so the identity runs straight into the product.</p></div>
       <div class="cs-summary-item"><p class="cs-summary-label">Methods</p><p>Positioning and personality work, logo, color, type, and icon systems, photography direction, and the marketing site.</p></div>
       <div class="cs-summary-item"><p class="cs-summary-label">Impact</p><p>One brand across marketing and product, with a clear point of view in place of a technical story.</p></div>
@@ -651,6 +621,7 @@
         <p style="margin-top:16px;">That ties straight back to the brand. Avlino&#8217;s people worked in math and patterns every day. The photos show the same thing they saw in the data: order inside what looks like chaos.</p>
       </div>
     </div>
+    <p class="ext-row fade-up"><a class="proto-btn" href="https://www.figma.com/proto/hSfZb1LoSt359pJnkH2Jek/Avlino?page-id=354%3A644&amp;node-id=355-3&amp;starting-point-node-id=355%3A3&amp;scaling=scale-down&amp;content-scaling=responsive&amp;hide-ui=1" target="_blank" rel="noopener noreferrer">View the design system <span aria-hidden="true">&#8599;</span><span class="av-sr"> (opens in a new tab)</span></a></p>
   </div>
 </section>
 
@@ -676,67 +647,81 @@
       </div>
     </div>
 
-    <!-- Website IA -->
-  </div>
-</section>
-
-<!-- ══ WEBSITE SITEMAP (full-width band) ══ -->
-<div class="sm-band">
-  <div class="container">
-    <div class="fade-up">
-      <div class="sm-scroll" tabindex="0" role="region" aria-label="Avlino website sitemap, scrolls sideways on small screens">
-        <div class="sm" role="img" aria-label="Avlino website sitemap. The homepage leads to six items. Hero holds four jump link sections: Challenge and Solution; IP and Tech; Benefits and Process; and Industry Solutions. Four industry solution pages: Maritime and Logistics, Telecommunications, Hospitality, and Future. About and Careers pages. Contact and Sign up modals.">
-          <div class="sm-home"><span class="sm-num">H</span><span class="sm-name">Homepage</span></div>
-          <div class="sm-cols">
-            <div class="sm-col">
-              <div class="sm-pill"><span class="sm-num">0.0</span><span class="sm-name">Hero</span></div>
-              <ul class="sm-rings">
-                <li><span class="sm-ring">0.1</span><span class="sm-txt">Challenge / Solution</span></li>
-                <li><span class="sm-ring">0.2</span><span class="sm-txt">IP / Tech</span></li>
-                <li><span class="sm-ring">0.3</span><span class="sm-txt">Benefits / Process</span></li>
-                <li class="is-light"><span class="sm-ring">0.4</span><span class="sm-txt">Industry Solutions</span></li>
-              </ul>
-            </div>
-            <div class="sm-col">
-              <div class="sm-stack">
-                <div class="sm-pill"><span class="sm-num">2.1</span><span class="sm-name">Maritime / Logistics</span></div>
-                <div class="sm-pill"><span class="sm-num">2.2</span><span class="sm-name">Telecommunications</span></div>
-                <div class="sm-pill"><span class="sm-num">2.3</span><span class="sm-name">Hospitality</span></div>
-                <div class="sm-pill"><span class="sm-num">2.4</span><span class="sm-name">Future</span></div>
+    <!-- Page viewer: three marketing pages plus the sitemap -->
+    <div class="pv fade-up" id="pageViewer">
+      <div class="pv-tabs" role="tablist" aria-label="Marketing site pages and information architecture">
+        <button type="button" class="pv-tab" role="tab" id="pv-tab-home" aria-controls="pv-panel-home" aria-selected="true">Home</button>
+        <button type="button" class="pv-tab" role="tab" id="pv-tab-terminal" aria-controls="pv-panel-terminal" aria-selected="false" tabindex="-1">Terminal Solution</button>
+        <button type="button" class="pv-tab" role="tab" id="pv-tab-demo" aria-controls="pv-panel-demo" aria-selected="false" tabindex="-1">Book a Demo</button>
+        <button type="button" class="pv-tab" role="tab" id="pv-tab-ia" aria-controls="pv-panel-ia" aria-selected="false" tabindex="-1">Information Architecture</button>
+      </div>
+      <div class="pv-panel" role="tabpanel" id="pv-panel-home" aria-labelledby="pv-tab-home">
+        <div class="pv-frame">
+          <div class="pv-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+          <div class="pv-screen"><img loading="lazy" decoding="async" src="avlino-site-home.png" width="2880" height="11556" alt="Avlino homepage: Keep your terminal one move ahead, followed by the operational challenge, the PortFlow modules, how the AI works, and a call to book a demo."/></div>
+        </div>
+      </div>
+      <div class="pv-panel" role="tabpanel" id="pv-panel-terminal" aria-labelledby="pv-tab-terminal" hidden>
+        <div class="pv-frame">
+          <div class="pv-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+          <div class="pv-screen"><img loading="lazy" decoding="async" src="avlino-site-terminal.png" width="2880" height="6956" alt="PortFlow terminal solution page: Full clarity, every shift, with shared visibility, issue spotting on the terminal map, and coordinated response."/></div>
+        </div>
+      </div>
+      <div class="pv-panel" role="tabpanel" id="pv-panel-demo" aria-labelledby="pv-tab-demo" hidden>
+        <div class="pv-frame">
+          <div class="pv-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+          <div class="pv-screen"><img loading="lazy" decoding="async" src="avlino-site-demo.png" width="2880" height="4066" alt="PortFlow demo request page: Your operation, a clearer view, with a short form to book a demo."/></div>
+        </div>
+      </div>
+      <div class="pv-panel" role="tabpanel" id="pv-panel-ia" aria-labelledby="pv-tab-ia" hidden>
+        <div class="pv-sitemap">
+          <div class="sm-scroll" tabindex="0" role="region" aria-label="Avlino website sitemap, scrolls sideways on small screens">
+            <div class="sm" role="img" aria-label="Avlino website sitemap. The homepage leads to six items. Hero holds four jump link sections: Challenge and Solution; IP and Tech; Benefits and Process; and Industry Solutions. Four industry solution pages: Maritime and Logistics, Telecommunications, Hospitality, and Future. About and Careers pages. Contact and Sign up modals.">
+              <div class="sm-home"><span class="sm-num">H</span><span class="sm-name">Homepage</span></div>
+              <div class="sm-cols">
+                <div class="sm-col">
+                  <div class="sm-pill"><span class="sm-num">0.0</span><span class="sm-name">Hero</span></div>
+                  <ul class="sm-rings">
+                    <li><span class="sm-ring">0.1</span><span class="sm-txt">Challenge / Solution</span></li>
+                    <li><span class="sm-ring">0.2</span><span class="sm-txt">IP / Tech</span></li>
+                    <li><span class="sm-ring">0.3</span><span class="sm-txt">Benefits / Process</span></li>
+                    <li class="is-light"><span class="sm-ring">0.4</span><span class="sm-txt">Industry Solutions</span></li>
+                  </ul>
+                </div>
+                <div class="sm-col">
+                  <div class="sm-stack">
+                    <div class="sm-pill"><span class="sm-num">2.1</span><span class="sm-name">Maritime / Logistics</span></div>
+                    <div class="sm-pill"><span class="sm-num">2.2</span><span class="sm-name">Telecommunications</span></div>
+                    <div class="sm-pill"><span class="sm-num">2.3</span><span class="sm-name">Hospitality</span></div>
+                    <div class="sm-pill"><span class="sm-num">2.4</span><span class="sm-name">Future</span></div>
+                  </div>
+                </div>
+                <div class="sm-col"><div class="sm-pill"><span class="sm-num">3</span><span class="sm-name">About</span></div></div>
+                <div class="sm-col"><div class="sm-pill"><span class="sm-num">4</span><span class="sm-name">Careers</span></div></div>
+                <div class="sm-col"><div class="sm-pill is-modal"><span class="sm-num">5</span><span class="sm-name">Contact</span></div></div>
+                <div class="sm-col"><div class="sm-pill is-modal"><span class="sm-num">6</span><span class="sm-name">Sign up</span></div></div>
+              </div>
+              <div class="sm-legend" aria-hidden="true">
+                <p>Key</p>
+                <div class="sm-legend-row">
+                  <span><i class="k-sw k-page"></i>Pages</span>
+                  <span><i class="k-sw k-modal"></i>Modals / Landing</span>
+                  <span><i class="k-sw k-ring"></i>Jump link sections</span>
+                  <span><i class="k-sw k-ring is-light"></i>Associated pages</span>
+                </div>
+              </div>
+              <div class="sm-footbar">
+                <span class="sm-footbar-label">Global Footer</span>
+                <ul><li>Home</li><li>Industry Solutions (each page)</li><li>About</li><li>Careers</li><li>Social icons</li><li>Contact information</li></ul>
               </div>
             </div>
-            <div class="sm-col"><div class="sm-pill"><span class="sm-num">3</span><span class="sm-name">About</span></div></div>
-            <div class="sm-col"><div class="sm-pill"><span class="sm-num">4</span><span class="sm-name">Careers</span></div></div>
-            <div class="sm-col"><div class="sm-pill is-modal"><span class="sm-num">5</span><span class="sm-name">Contact</span></div></div>
-            <div class="sm-col"><div class="sm-pill is-modal"><span class="sm-num">6</span><span class="sm-name">Sign up</span></div></div>
-          </div>
-          <div class="sm-legend" aria-hidden="true">
-            <p>Key</p>
-            <div class="sm-legend-row">
-              <span><i class="k-sw k-page"></i>Pages</span>
-              <span><i class="k-sw k-modal"></i>Modals / Landing</span>
-              <span><i class="k-sw k-ring"></i>Jump link sections</span>
-              <span><i class="k-sw k-ring is-light"></i>Associated pages</span>
-            </div>
-          </div>
-          <div class="sm-footbar">
-            <span class="sm-footbar-label">Global Footer</span>
-            <ul><li>Home</li><li>Industry Solutions (each page)</li><li>About</li><li>Careers</li><li>Social icons</li><li>Contact information</li></ul>
           </div>
         </div>
       </div>
     </div>
   </div>
-</div>
+</section>
 
-<!-- ══ WEBSITE FULL PAGE ══ -->
-<div class="sm-site-band">
-  <div class="container">
-    <figure class="sm-site fade-up">
-      <img loading="lazy" decoding="async" src="Avlino-solutions-website.png" width="1440" height="5869" alt="The full Avlino solutions website homepage, from the hero through challenge and solution, IP and tech, benefits and process, and industry solutions, down to the global footer"/>
-    </figure>
-  </div>
-</div>
 <!-- ══ BRAND OUTCOMES ══ -->
 <section id="brand-outcomes" class="ehe-reflection-section">
   <div class="container">
@@ -848,95 +833,32 @@
 <section id="roadmap" class="surface-bg">
   <div class="container">
     <p class="section-label fade-up">Prioritization and Structure</p>
-    <h2 class="section-title fade-up">From Priorities<br/><span class="section-title-italic">to Product Map</span></h2>
-    <div class="ehe-split fade-up">
-      <p class="section-subtitle" style="margin:0;">PortFlow had two layers: the product people saw, and the AI engineering underneath. I ran mapping workshops to help the team untangle the functions, decide what to build first, and shape it all into one structure.</p>
-      <div>
-        <p class="sub-label">Who Was in the Room</p>
-        <ul class="team-list">
-          <li><b>Director of Engineering:</b> scoped the product with the team</li>
-          <li><b>Engineering leads:</b> what we could build, and when</li>
-          <li><b>Data science:</b> what each model could predict</li>
-          <li><b>Business analyst:</b> turned the sequence into the roadmap with the team</li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="ps-step fade-up">
-      <div class="ps-lockup"><span class="ps-num">01</span><h3 class="ps-title">Group</h3></div>
-      <div class="ps-row">
-        <div class="ps-text">
-          <p>Through card sorting, we split every function into four silos. Pulling the model specific functions out showed where the product earned its price, and gave data science a concrete question for every feature: which model does this depend on?</p>
-          <ul class="team-list">
-            <li><b>Core:</b> industry standard functions any terminal tool needs</li>
-            <li><b>Model Specific:</b> powered by the AI. This is where Avlino is different.</li>
-            <li><b>Configuration:</b> initial setup and configuration tools</li>
-            <li><b>System:</b> standard user and account functions</li>
-          </ul>
+    <h2 class="section-title fade-up">Deciding what<br/><span class="section-title-italic">to build first</span></h2>
+    <p class="section-subtitle fade-up" style="margin-bottom:0;max-width:760px;">Engineering and data science did not agree on what mattered most. I brought both into one room with a business analyst and the Director of Engineering. We grouped every function, then scored each one on complexity against business value.</p>
+    <div class="ps-slider fade-up" id="stepSlider" role="region" aria-roledescription="carousel" aria-label="Prioritization steps: Group, Vote">
+      <div class="ps-controls">
+        <div class="ps-markers">
+          <button type="button" class="ps-marker" aria-label="01, Group" aria-current="true">01</button>
+          <button type="button" class="ps-marker" aria-label="02, Vote">02</button>
         </div>
-        <figure class="ps-media"><img loading="lazy" decoding="async" src="avlino-mapping-workshop.jpg" alt="Sticky notes on a whiteboard, grouped under core, port, berth, equipment, yard, set up, and other"/></figure>
-      </div>
-    </div>
-
-    <div class="ps-step fade-up">
-      <div class="ps-lockup"><span class="ps-num">02</span><h3 class="ps-title">Vote</h3></div>
-      <div class="ps-row">
-        <div class="ps-text">
-          <p>The room placed each feature on complexity versus business value. Where engineering and data science disagreed, they talked it through against the shared framework.</p>
+        <div class="ps-arrows">
+          <button type="button" class="ps-arrow" data-dir="-1" aria-label="Previous step" aria-disabled="true"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 10H4M9 5l-5 5 5 5"/></svg></button>
+          <button type="button" class="ps-arrow" data-dir="1" aria-label="Next step"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></button>
         </div>
-        <figure class="ps-media ps-contain"><img loading="lazy" decoding="async" src="mapping.png" alt="Online voting board for equipment features: vote dots for predict failures, maintenance scheduling, inventory account, root cause analysis, two week window, and monthly window placed on a complexity versus business value grid with Not Worth It, Maybe, and Yes quadrants"/></figure>
       </div>
-    </div>
-
-    <div class="ps-step fade-up">
-      <div class="ps-lockup"><span class="ps-num">03</span><h3 class="ps-title">Map</h3></div>
-      <p class="ps-lede">Yard and Equipment were mapped in full for the first release. Berth and Port were held for later releases. Configure supported every module from the start.</p>
-      <figure style="margin:24px 0 0;">
-        <div class="ia3-scroll" tabindex="0" role="region" aria-label="PortFlow product sitemap, scrolls sideways on small screens">
-          <div class="ia3" role="img" aria-label="PortFlow product sitemap. Home leads to five level one items: Yard, Berth, Port, Equipment, and Configure. Berth and Port are later releases. Yard holds Performance Metrics, System Status, Access and Utilization, and Support. System Status holds Canary Messaging, Decking Request, Decking Response, and Optimization. Configure, an external link, holds Yard Editor, User and Account Management, and PowerBI Reports.">
-            <div class="ia3-home"><span class="ia3-num">0.0.0</span><span class="ia3-name">Home</span></div>
-            <div class="ia3-cols">
-              <div class="ia3-col">
-                <div class="ia3-pill"><span class="ia3-num">1.0.0</span><span class="ia3-name">Yard</span></div>
-                <ul class="ia3-l2">
-              <li><span class="ia3-dot ia3-dot-2">1.1.0</span><span class="ia3-txt">Performance Metrics</span></li>
-              <li><span class="ia3-dot ia3-dot-2">1.2.0</span><span class="ia3-txt">System Status</span>
-                <ul class="ia3-l3">
-                  <li><span class="ia3-dot ia3-dot-3">1.2.1</span><span class="ia3-txt">Canary Messaging</span></li>
-                  <li><span class="ia3-dot ia3-dot-3">1.2.2</span><span class="ia3-txt">Decking Request</span></li>
-                  <li><span class="ia3-dot ia3-dot-3">1.2.3</span><span class="ia3-txt">Decking Response</span></li>
-                  <li><span class="ia3-dot ia3-dot-3">1.2.4</span><span class="ia3-txt">Optimization</span></li>
-                </ul></li>
-              <li><span class="ia3-dot ia3-dot-2">1.3.0</span><span class="ia3-txt">Access &amp; Utilization</span></li>
-              <li><span class="ia3-dot ia3-dot-2">1.4.0</span><span class="ia3-txt">Support</span></li>
-                </ul>
-              </div>
-              <div class="ia3-col"><div class="ia3-pill is-later"><span class="ia3-num">2.0.0</span><span class="ia3-name">Berth</span></div></div>
-              <div class="ia3-col"><div class="ia3-pill is-later"><span class="ia3-num">3.0.0</span><span class="ia3-name">Port</span></div></div>
-              <div class="ia3-col"><div class="ia3-pill"><span class="ia3-num">4.0.0</span><span class="ia3-name">Equipment</span></div></div>
-              <div class="ia3-col">
-                <div class="ia3-pill is-ext"><span class="ia3-num">6.0.0</span><span class="ia3-name">Configure<span class="ia3-arrow" aria-hidden="true">&#8599;</span></span></div>
-                <ul class="ia3-l2">
-                  <li><span class="ia3-dot ia3-dot-2">6.1.0</span><span class="ia3-txt">Yard Editor</span></li>
-                  <li><span class="ia3-dot ia3-dot-2">6.2.0</span><span class="ia3-txt">User and Account Mgmt</span></li>
-                  <li><span class="ia3-dot ia3-dot-2">6.3.0</span><span class="ia3-txt">PowerBI Reports</span></li>
-                </ul>
-              </div>
-            </div>
-            <div class="ia3-legend" aria-hidden="true">
-              <p>Legend</p>
-              <div class="ia3-legend-row">
-                <span><i class="lg-pill"></i>Level 1</span>
-                <span><i class="lg-dot2"></i>Level 2</span>
-                <span><i class="lg-dot3"></i>Alerts</span>
-                <span><i class="lg-ext">&#8599;</i>External Link</span>
-                <span><i class="lg-later"></i>Later Release</span>
-              </div>
-            </div>
+      <p class="av-sr" aria-live="polite" id="stepStatus"></p>
+      <div class="ps-viewport" tabindex="0" role="group" aria-label="Steps, use the left and right arrow keys">
+        <div class="ps-track">
+          <div class="ps-slide is-active" role="group" aria-roledescription="slide" aria-label="Step 01 of 02: Group">
+            <figure class="ps-media"><img loading="lazy" decoding="async" src="avlino-mapping-workshop.jpg" width="1800" height="1056" alt="Sticky notes on a whiteboard, grouped under core, port, berth, equipment, yard, set up, and other"/></figure>
+          </div>
+          <div class="ps-slide" role="group" aria-roledescription="slide" aria-label="Step 02 of 02: Vote" inert>
+            <figure class="ps-media"><img loading="lazy" decoding="async" src="mapping.png" width="1314" height="753" alt="Online voting board for equipment features: vote dots for predict failures, maintenance scheduling, inventory account, root cause analysis, two week window, and monthly window placed on a complexity versus business value grid with Not Worth It, Maybe, and Yes quadrants"/></figure>
           </div>
         </div>
-      </figure>
+      </div>
     </div>
+    <p class="section-subtitle fade-up" style="margin-bottom:0;max-width:760px;">That gave us a shared way to decide. Yard and Equipment went first. Berth and Terminal came later. Setup tools supported every module from the start.</p>
   </div>
 </section>
 
@@ -946,9 +868,10 @@
     <p class="section-label fade-up">The Product</p>
     <h2 class="section-title fade-up">Designing<br/><span class="section-title-italic">the Cue to Act</span></h2>
     <p class="section-subtitle fade-up" style="margin-bottom:0;max-width:760px;">A prediction only matters if it reaches the person who can act on it. So the cue does not live in a separate AI panel. It shows up where the operator already works, on the module card, on the terminal map at the exact crane, and on the schedule as the slots it affects. The product was built to plug into the terminal&#8217;s existing operating system, equipment, and sensors, so the cue arrived in real time without asking anyone to change tools.</p>
+    <p class="ext-row ext-row-product fade-up"><a class="proto-btn" href="https://www.figma.com/proto/hSfZb1LoSt359pJnkH2Jek/Avlino?node-id=110-323&amp;t=N8x9jKeOKs0IVdQp-0&amp;scaling=contain&amp;content-scaling=responsive&amp;page-id=0%3A1&amp;starting-point-node-id=110%3A323&amp;show-proto-sidebar=1&amp;hide-ui=1" target="_blank" rel="noopener noreferrer">View the full prototype <span aria-hidden="true">&#8599;</span><span class="av-sr"> (opens in a new tab)</span></a></p>
     <div class="pf-devices fade-up">
-      <img class="pf-desktop" loading="lazy" decoding="async" src="avlino-portflow-desktop-v3.png" width="1440" height="900" alt="PortFlow desktop operations dashboard: a dark sidebar of modules, a refresh configuration notice, cards for Yard with crane alerts, Berth Scheduling with a vessel warning, Equipment, and Dispatch Hub, and a terminal map flagging berths and cranes"/>
-      <div class="pf-mobile"><img loading="lazy" decoding="async" src="avlino-portflow-mobile-v3.png" width="390" height="844" alt="PortFlow mobile operations home screen with cards for Yard View with crane alerts, Berth with a vessel warning, Equipment, and Dispatch Hub, and a bottom bar for Dashboard, Reports and Logs, Alerts, and Profile"/></div>
+      <img class="pf-desktop" loading="lazy" decoding="async" src="avlino-portflow-desktop-v4.png" width="2880" height="1800" alt="PortFlow desktop operations dashboard: a dark sidebar of modules, a refresh configuration notice, cards for Terminal, Yard, Berth Scheduling with vessel warnings, Equipment with crane alerts, and Dispatch Hub, and a terminal map flagging berths and cranes"/>
+      <div class="pf-mobile"><img loading="lazy" decoding="async" src="avlino-portflow-mobile-v4.png" width="780" height="1688" alt="PortFlow mobile operations home screen with cards for Terminal, Yard, Berth with vessel warnings, Equipment with crane alerts, and Dispatch Hub, and a bottom bar for Dashboard, Reports and Logs, Alerts, and Profile"/></div>
     </div>
 
   </div>
@@ -1061,6 +984,78 @@
     function play(){ panel.classList.remove('play'); void panel.offsetWidth; panel.classList.add('play'); }
     var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting) play(); }); },{threshold:0.5});
     io.observe(panel);
+  })();
+
+  // Marketing site page viewer: tabs
+  (function(){
+    var root=document.getElementById('pageViewer');
+    if(!root) return;
+    var tabs=[].slice.call(root.querySelectorAll('.pv-tab'));
+    function show(tab){
+      tabs.forEach(function(t){
+        var on=t===tab;
+        t.setAttribute('aria-selected',on);
+        t.tabIndex=on?0:-1;
+        document.getElementById(t.getAttribute('aria-controls')).hidden=!on;
+      });
+    }
+    tabs.forEach(function(t,i){
+      t.addEventListener('click',function(){show(t)});
+      t.addEventListener('keydown',function(e){
+        var n={ArrowRight:(i+1)%tabs.length,ArrowLeft:(i-1+tabs.length)%tabs.length,Home:0,End:tabs.length-1}[e.key];
+        if(n===undefined) return;
+        e.preventDefault();tabs[n].focus();show(tabs[n]);
+      });
+    });
+  })();
+
+  // Prioritization slider: Group, Vote
+  (function(){
+    var root=document.getElementById('stepSlider');
+    if(!root) return;
+    var view=root.querySelector('.ps-viewport'), track=root.querySelector('.ps-track'), status=document.getElementById('stepStatus');
+    var slides=[].slice.call(root.querySelectorAll('.ps-slide')), markers=[].slice.call(root.querySelectorAll('.ps-marker')), arrows=[].slice.call(root.querySelectorAll('.ps-arrow'));
+    var at=0;
+    function go(n){
+      n=Math.max(0,Math.min(slides.length-1,n));
+      if(n===at) return;
+      at=n;
+      track.style.transform='translateX('+(-100*at)+'%)';
+      slides.forEach(function(s,i){ s.classList.toggle('is-active',i===at); s.inert=i!==at; });
+      markers.forEach(function(m,i){ if(i===at) m.setAttribute('aria-current','true'); else m.removeAttribute('aria-current'); });
+      arrows.forEach(function(a){ var to=at+Number(a.dataset.dir); a.setAttribute('aria-disabled',to<0||to>=slides.length); });
+      status.textContent=slides[at].getAttribute('aria-label');
+    }
+    markers.forEach(function(m,i){ m.addEventListener('click',function(){go(i)}); });
+    arrows.forEach(function(a){ a.addEventListener('click',function(){go(at+Number(a.dataset.dir))}); });
+    // On phones the images scroll sideways. A swipe or arrow key moves the image
+    // until it reaches an edge, then the slider takes over.
+    function canScroll(el,dir){
+      var box=el.closest('.ps-media');
+      if(!box) return false;
+      var max=box.scrollWidth-box.clientWidth;
+      return max>1 && (dir>0 ? box.scrollLeft<max-1 : box.scrollLeft>1);
+    }
+    root.addEventListener('keydown',function(e){
+      var dir=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;
+      if(!dir||e.altKey||e.ctrlKey||e.metaKey) return;
+      e.preventDefault();
+      var pic=slides[at].querySelector('.ps-media');
+      if(e.target===view&&canScroll(pic,dir)) pic.scrollLeft+=dir*120; else go(at+dir);
+    });
+    var start=null;
+    view.addEventListener('touchstart',function(e){
+      var t=e.touches[0];
+      start=e.touches.length===1?{x:t.clientX,y:t.clientY,next:!canScroll(e.target,1),prev:!canScroll(e.target,-1)}:null;
+    },{passive:true});
+    view.addEventListener('touchend',function(e){
+      if(!start) return;
+      var t=e.changedTouches[0], dx=t.clientX-start.x, dy=t.clientY-start.y, s=start;
+      start=null;
+      if(Math.abs(dx)<48||Math.abs(dx)<Math.abs(dy)*1.5) return;
+      if(dx<0&&s.next) go(at+1); else if(dx>0&&s.prev) go(at-1);
+    });
+    view.addEventListener('touchcancel',function(){ start=null; });
   })();
 
   // Workstream tabs

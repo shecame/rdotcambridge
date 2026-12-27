@@ -175,6 +175,21 @@ footer a{text-decoration:none}
 .eco-dots button{width:8px;height:8px;padding:0;border:0;border-radius:50%;background:#C9CED6;cursor:pointer}
 .eco-dots button.on{background:var(--blue)}
 </style>
+<style>
+/* Prototype embeds and buttons (button matches the home page button) */
+.linkedin-btn{position:relative}
+.sr-new-tab{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.proto-btn{position:relative;display:inline-flex;align-items:center;gap:10px;padding:14px 22px;background:#fedb00;color:var(--ink);font-family:'Montserrat',sans-serif;font-size:12px;font-weight:700;letter-spacing:0.08em;line-height:1.65;text-transform:uppercase;text-decoration:none;border-radius:4px;transition:background .2s,color .2s}
+.proto-btn:hover{background:var(--ink);color:#fff}
+.proto-btn:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.overview-head{font-family:'Montserrat',sans-serif;font-size:12px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--blue);margin:32px 0 8px}
+.proto{margin-top:64px}
+.proto-frame{aspect-ratio:16/10;border:1px solid var(--border);background:var(--surface);overflow:hidden;margin-bottom:24px}
+.proto-frame iframe{display:block;width:100%;height:100%;border:0}
+.proto-still{display:none;position:relative;border:1px solid var(--border);margin-bottom:24px}
+.proto-still img{display:block;width:100%;height:auto}
+@media(max-width:767.98px){.proto-frame{display:none}.proto-still{display:block}}
+</style>
 <link rel="stylesheet" href="a11y.css"/>
 <link rel="stylesheet" href="rdot-updates.css"/>
 <script src="a11y.js" defer></script>
@@ -223,7 +238,7 @@ footer a{text-decoration:none}
     <a href="index.html">Home</a>
     <a href="about-rdot.html">About</a>
     <a href="mailto:rashetda@rdotcambridge.com">Contact</a>
-    <a href="https://www.linkedin.com/in/rashetdacambridge/" target="_blank" class="linkedin-btn">LinkedIn</a>
+    <a href="https://www.linkedin.com/in/rashetdacambridge/" target="_blank" rel="noopener noreferrer" class="linkedin-btn">LinkedIn<span class="sr-new-tab"> (opens in a new tab)</span></a>
   </div>
 </div>
 
@@ -270,22 +285,12 @@ footer a{text-decoration:none}
   <div class="container">
     <p class="section-label">Overview</p>
     <h2 class="section-title">When Your Market<br/>Is Everywhere</h2>
-    <p class="section-body">
-      Andela operates at a unique intersection: businesses outsourcing engineering needs, and engineers from rigorous bootcamp graduates to senior level talent looking to place their skills globally. One brand had to speak credibly to both without flattening either.
-    </p>
-    <p class="section-body" style="margin-top:16px;">
-      Add to that a global footprint spanning Lagos, Nairobi, and New York, and the real problem becomes clear: how do you build a brand that travels across cultural contexts without losing meaning in any of them?
-    </p>
-    <p class="section-body" style="margin-top:16px;">
-      The brand launched as Andela raised a $100M+ Series D and screened 100K+ applicants across Africa.
-    </p>
-    <p class="section-body" style="margin-top:16px;">
-      Market opportunity: 1.4M unfilled software jobs, the core problem anchoring every campaign and sales asset in the system.
-    </p>
-    <p class="section-body" style="margin-top:16px;">
-      Andela needed one brand that could win enterprise clients and attract senior engineers in every market it entered.
-    </p>
-
+    <h3 class="overview-head">The problem</h3>
+    <p class="section-body">Andela connects companies that need engineers with engineers who want global work. One brand had to win over both, and it had to hold up in Lagos, Nairobi, and New York.</p>
+    <h3 class="overview-head">What I did</h3>
+    <p class="section-body">I led the full brand refresh with a global team of six across brand, content, UX, and production. Before any visual work, I set the positioning, the system components, and the rollout plan for each market. Then I directed color, type, voice, illustration, and photography as one system, built around Andela&#8217;s mission of connecting brilliance to opportunity.</p>
+    <h3 class="overview-head">The context</h3>
+    <p class="section-body">1.4M unfilled software jobs, the message behind every campaign and sales asset</p>
   </div>
 </section>
 
@@ -306,15 +311,7 @@ footer a{text-decoration:none}
       <div class="brand-left">
         <p class="section-label">Brand System</p>
         <h2 class="section-title">Shades of<br/>Brilliance</h2>
-        <p class="section-body">
-          Before any visual work began, I mapped the brand architecture: positioning, system components, and market rollout strategy. That foundation determined whether the system would scale or stall in a new region.
-        </p>
-        <p class="section-body" style="margin-top:16px;">
-          I directed the full refresh, covering creative direction, system architecture, and stakeholder alignment across a global team of six spanning brand designers, content designers, UX practitioners, and production leads, keeping consistency across every market.
-        </p>
-        <p class="section-body" style="margin-top:16px;">
-          Color, typography, tone of voice, illustration, and photography were all anchored to Andela&#8217;s mission of connecting brilliance to opportunity. Illustrations used hue variation for depth, photography featured real people in real locations, and graphic elements anchored headlines.
-        </p>
+        <img loading="lazy" decoding="async" src="And-illustration.png" alt="Andela Illustration System" style="width:100%;display:block;margin-top:32px;">
       </div>
       <div class="brand-right">
         <div class="deliverable-item">
@@ -359,8 +356,12 @@ footer a{text-decoration:none}
             <p>Redesigned to communicate universal connection and convert senior engineering talent into applicants at global scale.</p>
           </div>
         </div>
-      <img loading="lazy" decoding="async" src="And-illustration.png" alt="Andela Illustration System" style="width:100%;display:block;margin-top:32px;">
       </div>
+    </div>
+    <div class="proto">
+      <div class="proto-frame"><iframe loading="lazy" title="Andela Brand and Design System prototype" src="https://embed.figma.com/proto/l0Mv5IL0YtXBnGVr7VBvvc/Andela?page-id=44%3A1491&amp;node-id=45-3&amp;starting-point-node-id=45%3A3&amp;scaling=scale-down&amp;content-scaling=responsive&amp;hide-ui=1&amp;embed-host=rdotcambridge" allowfullscreen></iframe></div>
+      <a class="proto-still" href="https://www.figma.com/proto/l0Mv5IL0YtXBnGVr7VBvvc/Andela?page-id=44%3A1491&amp;node-id=45-3&amp;starting-point-node-id=45%3A3&amp;scaling=scale-down&amp;content-scaling=responsive&amp;hide-ui=1" target="_blank" rel="noopener noreferrer"><img loading="lazy" decoding="async" src="And-illustration.png" width="1018" height="946" alt="Open the Andela Brand and Design System prototype"><span class="sr-new-tab"> (opens in a new tab)</span></a>
+      <a class="proto-btn" href="https://www.figma.com/proto/l0Mv5IL0YtXBnGVr7VBvvc/Andela?page-id=44%3A1491&amp;node-id=45-3&amp;starting-point-node-id=45%3A3&amp;scaling=scale-down&amp;content-scaling=responsive&amp;hide-ui=1" target="_blank" rel="noopener noreferrer">Open the Andela design system <span aria-hidden="true">&#8599;</span><span class="sr-new-tab"> (opens in a new tab)</span></a>
     </div>
   </div>
 </section>
@@ -506,7 +507,7 @@ footer a{text-decoration:none}
       <a href="index.html">Home</a>
       <a href="about-rdot.html">About</a>
       <a href="mailto:rashetda@rdotcambridge.com">Contact</a>
-      <a href="https://www.linkedin.com/in/rashetdacambridge/" target="_blank" class="linkedin-btn">LinkedIn</a>
+      <a href="https://www.linkedin.com/in/rashetdacambridge/" target="_blank" rel="noopener noreferrer" class="linkedin-btn">LinkedIn<span class="sr-new-tab"> (opens in a new tab)</span></a>
     </div>
   </div>
 </footer>
