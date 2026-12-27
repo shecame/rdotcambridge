@@ -15,3 +15,7 @@ main:focus{outline:none}
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important;scroll-behavior:auto!important}
   .fade-up,.reveal{opacity:1!important;transform:none!important}
 }
+
+/* Images carry their real width and height so the browser holds their space
+   before they load. Each page's own image styles still set the size shown. */
+:where(img[width][height]){width:auto;height:auto}
