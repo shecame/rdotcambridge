@@ -1,0 +1,50 @@
+/* Andela design system: tokens
+   Palette values come from the Andela website and the 2018 guideline.
+   "-text" values are darker or lighter shades that pass WCAG 2.2 SC 1.4.3. */
+@font-face{font-family:Barlow;font-weight:400;font-display:swap;src:url(../fonts/barlow-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Barlow;font-weight:600;font-display:swap;src:url(../fonts/barlow-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:Barlow;font-weight:700;font-display:swap;src:url(../fonts/barlow-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:Barlow;font-weight:800;font-display:swap;src:url(../fonts/barlow-latin-800-normal.woff2) format("woff2")}
+@font-face{font-family:Lato;font-weight:300;font-display:swap;src:url(../fonts/lato-latin-300-normal.woff2) format("woff2")}
+@font-face{font-family:Lato;font-weight:400;font-display:swap;src:url(../fonts/lato-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Lato;font-weight:700;font-display:swap;src:url(../fonts/lato-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:Arimo;font-weight:400;font-display:swap;src:url(../fonts/arimo-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Source Code Pro";font-weight:300;font-display:swap;src:url(../fonts/source-code-pro-latin-300-normal.woff2) format("woff2")}
+@font-face{font-family:"Source Code Pro";font-weight:400;font-display:swap;src:url(../fonts/source-code-pro-latin-400-normal.woff2) format("woff2")}
+
+:root{
+  /* Palette */
+  --andela-blue:#3359DF; --epic-blue:#0A21A8; --andela-gold:#FFAF30; --polished-pebble:#F4F4F4;
+  --talented-teal:#49AAAF; --mighty-magenta:#DF1995; --luminous-lime:#98BE24; --masterly-midnight:#000;
+  --charcoal:#242424; --gold-shade:#E59E2A;
+  --hero:linear-gradient(135deg,#1332C3,#040E77);
+
+  /* Type. FF DIN Pro is used if it is installed. Barlow is the fallback. */
+  --font-headline:"FF DIN Pro","DIN Pro",Barlow,Arial,sans-serif;
+  --font-body:Lato,Arial,sans-serif;
+  --font-ui:Arial,Arimo,Helvetica,sans-serif;
+  --font-code:"Source Code Pro",Consolas,monospace;
+
+  /* Space */
+  --space-small:.5rem; --space-medium:1.5rem; --space-large:4rem;
+}
+
+/* Themes, named for the background */
+:root,.theme-white,.theme-pebble{
+  --background:#fff; --layer:var(--polished-pebble);
+  --text:#000; --text-secondary:#3A3A3A; --text-helper:#5C5C5C;
+  --link:var(--andela-blue); --outline:var(--andela-blue); --outline-hover:#E6EBFB;
+  --rule:var(--andela-gold);
+  --hairline:#E4E4E4; --focus:var(--epic-blue); --focus-gap:#fff;
+  --gold-text:#9C6000; --teal-text:#33787B; --lime-text:#5E7616; --magenta-text:#CE178A; --sky-text:#2B6CB8;
+}
+.theme-pebble{--background:var(--polished-pebble); --layer:#fff}
+.theme-epic,.theme-charcoal{
+  --background:var(--epic-blue); --layer:var(--andela-blue);
+  --text:#fff; --text-secondary:#fff; --text-helper:#fff;
+  --link:var(--andela-gold); --outline:var(--andela-gold); --outline-hover:rgb(255 175 48/.18);
+  --hairline:#5C74D9; --focus:var(--andela-gold); --focus-gap:#000;
+  --gold-text:var(--andela-gold); --teal-text:#7AC4C7; --lime-text:#9FC726; --magenta-text:#F49BD3; --sky-text:#8FC1F5;
+}
+.theme-charcoal{--background:var(--charcoal); --layer:#000; --outline:#fff; --outline-hover:rgb(255 255 255/.16); --hairline:#6B6B6B}
+[class*=theme-]{background-color:var(--background);color:var(--text)}
