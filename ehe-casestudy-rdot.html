@@ -132,6 +132,14 @@ blockquote{border-left:none!important;padding-left:0!important}
 .meta-item span{font-family:'Montserrat',sans-serif;font-size:13px;color:var(--ink);font-weight:600}
 .hero-right{background:linear-gradient(rgba(0,0,0,0.75),rgba(0,0,0,0.75)),url('EHE-hero2-1600.jpg') no-repeat center center;background-size:cover,cover;display:flex;flex-direction:column;justify-content:center;padding:144px 56px 80px;position:relative;overflow:hidden;min-height:100vh}
 @media(max-width:768px){.hero{grid-template-columns:1fr;min-height:auto}.hero-left{padding:80px 24px 48px}.hero-right{display:none}}
+/* Yellow buttons, same as the Avlino page */
+.av-sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+.ext-row{margin:40px 0 0}
+.proto-btn{position:relative;display:inline-flex;align-items:center;gap:10px;padding:14px 22px;background:#fedb00;color:var(--ink);font-family:'Montserrat',sans-serif;font-size:12px;font-weight:700;letter-spacing:0.08em;line-height:1.65;text-transform:uppercase;text-decoration:none;border-radius:4px;transition:background .2s,color .2s}
+.proto-btn:hover{background:var(--ink);color:#fff}
+.proto-btn:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.ext-row-pair{display:flex;flex-wrap:wrap;gap:16px}
+@media(max-width:768px){.ext-row-pair{flex-direction:column;align-items:flex-start}}
 </style>
 <style>
 /* Mobile stacking */
@@ -867,12 +875,17 @@ blockquote{border-left:none!important;padding-left:0!important}
       <p>Before launch, I tested the booking and results flows with members and walked employer benefits leads through the new site. Members could book an exam and read their results in one place, and employers could find the program's value without a sales call. I checked every flow against the drop off risks in the service blueprint: portal friction, low enrollment, no shows, and the gap after the assessment.</p>
     </div>
 
+    <p class="ext-row ext-row-pair fade-up">
+      <a class="proto-btn" href="ehe-prototype-rdot.html" target="_blank" rel="noopener noreferrer">View the prototype <span aria-hidden="true">&#8599;</span><span class="av-sr"> (opens in a new tab)</span></a>
+      <a class="proto-btn" href="ehe-design-system-rdot.pdf" target="_blank" rel="noopener noreferrer">View the design system <span aria-hidden="true">&#8599;</span><span class="av-sr"> (opens in a new tab)</span></a>
+    </p>
+
   </div>
 </section>
 
 <!-- ══ WEBAPP IMAGE ══ -->
 <div class="container">
-  <img loading="lazy" decoding="async" src="EHE-Webapp.png?v=2" width="1600" height="5748" alt="EHE myEHE web application" style="width:100%;height:auto;display:block;margin-top:0;"/>
+  <img loading="lazy" decoding="async" src="EHE%2Bme.png" width="1600" height="3953" alt="EHE+me member portal on a tablet, showing the overview page, with the Choose Your Doctor page below it" style="width:100%;height:auto;display:block;margin-top:0;"/>
 </div>
 
 <!-- ══ PRODUCT OUTCOMES ══ -->
