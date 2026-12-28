@@ -138,8 +138,8 @@ blockquote{border-left:none!important;padding-left:0!important}
 .proto-btn{position:relative;display:inline-flex;align-items:center;gap:10px;padding:14px 22px;background:#fedb00;color:var(--ink);font-family:'Montserrat',sans-serif;font-size:12px;font-weight:700;letter-spacing:0.08em;line-height:1.65;text-transform:uppercase;text-decoration:none;border-radius:4px;transition:background .2s,color .2s}
 .proto-btn:hover{background:var(--ink);color:#fff}
 .proto-btn:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
-.ext-row-pair{display:flex;flex-wrap:wrap;gap:16px}
-@media(max-width:768px){.ext-row-pair{flex-direction:column;align-items:flex-start}}
+.ext-row.ext-row-pair{max-width:none;display:flex;flex-wrap:wrap;justify-content:center;gap:16px}
+@media(max-width:768px){.ext-row-pair{flex-direction:column;align-items:center}}
 </style>
 <style>
 /* Mobile stacking */
@@ -884,17 +884,16 @@ blockquote{border-left:none!important;padding-left:0!important}
       <p>This is EHE+me, the member portal. The overview page shows members what to do before their next exam. From there, they can compare doctors and choose a time. Try the prototype, or open the design system to see the parts behind it.</p>
     </div>
 
-    <p class="ext-row ext-row-pair fade-up">
-      <a class="proto-btn" href="ehe-prototype-rdot.html" target="_blank" rel="noopener noreferrer">View the prototype <span aria-hidden="true">&#8599;</span><span class="av-sr"> (opens in a new tab)</span></a>
-      <a class="proto-btn" href="ehe-design-system-rdot.html" target="_blank" rel="noopener noreferrer">View the design system <span aria-hidden="true">&#8599;</span><span class="av-sr"> (opens in a new tab)</span></a>
-    </p>
-
   </div>
 </section>
 
 <!-- ══ WEBAPP IMAGE ══ -->
 <div class="container">
   <img loading="lazy" decoding="async" src="EHE%2Bme.png" width="1600" height="3953" alt="EHE+me member portal on a tablet, showing the overview page, with the Choose Your Doctor page below it" style="width:100%;height:auto;display:block;margin-top:0;"/>
+  <p class="ext-row ext-row-pair fade-up">
+    <a class="proto-btn" href="ehe-prototype-rdot.html" target="_blank" rel="noopener noreferrer">View the prototype <span aria-hidden="true">&#8599;</span><span class="av-sr"> (opens in a new tab)</span></a>
+    <a class="proto-btn" href="ehe-design-system-rdot.html" target="_blank" rel="noopener noreferrer">View the design system <span aria-hidden="true">&#8599;</span><span class="av-sr"> (opens in a new tab)</span></a>
+  </p>
   <div class="webapp-intro fade-up" style="margin-top:56px;margin-bottom:0;padding-bottom:var(--section-pad);">
     <p>Before launch, I tested the booking and results flows with members and walked employer benefits leads through the new site. Members could book an exam and read their results in one place, and employers could find the program's value without a sales call. I checked every flow against the drop off risks in the service blueprint: portal friction, low enrollment, no shows, and the gap after the assessment.</p>
   </div>
