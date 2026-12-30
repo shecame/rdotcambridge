@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Making AutoPay an Easy Yes | AT&amp;T Payments | Rashetda Cambridge</title>
+<meta name="description" content="How I made AT&amp;T AutoPay simple to turn on and clear to turn off."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,600;0,700;0,800;1,300;1,400&family=PT+Sans:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="rdot-casestudy-system.css"/>
+
+<style>
+/* ── From att-casestudy-rdot.html ── */
+:root{--page-accent:#004E7C}
+.section-label{color:#004e7c}
+.section-title-italic{font-style:italic;text-transform:none;letter-spacing:0;color:#006699;display:block}
+.outcome-item::before{display:none}
+.hero{min-height:calc(100vh - 170px);display:grid;grid-template-columns:1fr 1fr;padding:0;overflow:hidden}
+.hero-left{display:flex;flex-direction:column;justify-content:center;padding:128px 40px 72px 72px;background:#fff;position:relative}
+.hero-label{font-family:'Montserrat',sans-serif;font-size:13px;letter-spacing:0.18em;text-transform:uppercase;color:#004e7c;margin-bottom:28px;font-weight:700}
+.hero-left h1{font-family:'Montserrat',sans-serif;font-size:54px;line-height:1.0;font-weight:800;max-width:520px;margin-bottom:24px;text-transform:uppercase;letter-spacing:-0.02em;color:var(--ink)}
+.hero-left h1 em{font-style:italic;color:#006699;font-weight:300;text-transform:none;letter-spacing:0;display:block}
+.hero-left .section-subtitle{margin:0 0 16px}
+.hero-left .proto-btn{align-self:flex-start;margin-top:16px}
+.approach-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:32px;padding:0;list-style:none}
+.approach-card{padding:28px 24px;background:var(--white);border:1px solid var(--border);transition:transform .2s,box-shadow .2s}
+.approach-card:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(0,0,0,0.06)}
+.approach-card-num{font-family:'Montserrat',sans-serif;font-size:44px;font-weight:800;color:var(--page-accent);line-height:1;margin-bottom:8px;letter-spacing:-0.02em}
+.approach-card-title{font-family:'Montserrat',sans-serif;font-size:12px;font-weight:700;color:var(--ink);margin-bottom:8px;letter-spacing:0.04em;text-transform:uppercase}
+.approach-card-desc{font-family:'PT Sans',sans-serif;font-size:14px;color:var(--ink-muted);line-height:1.55;margin-bottom:0}
+.overview-layout{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:start}
+.overview-item{padding:24px 0;border-bottom:1px solid var(--border)}
+.overview-item:first-child{border-top:1px solid var(--border)}
+.overview-item p{margin-bottom:0}
+
+/* ── Stat row: the AT&T hero stat cells, set as a full width row ── */
+.stat-band{padding:0;background:var(--ink)}
+.stat-band .stat-grid{grid-template-columns:repeat(3,1fr);gap:0;background:transparent}
+.stat-band .stat-cell{padding:36px 40px;background:transparent;border-right:1px solid rgba(255,255,255,0.25)}
+.stat-band .stat-cell:first-child{padding-left:72px}
+.stat-band .stat-cell:last-child{border-right:none}
+.stat-band .stat-cell .stat-label{font-weight:600;letter-spacing:0.1em;line-height:1.5;color:rgba(255,255,255,0.7)}
+.stat-band .stat-num,.stat-band .stat-label{max-width:none}
+.stat-band .stat-cell p{margin-bottom:0}
+.stat-band .stat-cell .stat-num{margin-bottom:8px}
+.stat-band .stat-cell.accent,.stat-band .stat-cell.accent:hover{background:#add3f1}
+.stat-band .stat-cell.accent .stat-num,.stat-band .stat-cell.accent .stat-label{color:#0C0C0C}
+
+/* ── Prototype button, from the Andela and Bank of America pages ── */
+.linkedin-btn{position:relative}
+.sr-new-tab{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.proto-btn{position:relative;display:inline-flex;align-items:center;gap:10px;padding:14px 22px;background:#fedb00;color:var(--ink);font-family:'Montserrat',sans-serif;font-size:12px;font-weight:700;letter-spacing:0.08em;line-height:1.65;text-transform:uppercase;text-decoration:none;border-radius:4px;transition:background .2s,color .2s}
+.proto-btn:hover{background:var(--ink);color:#fff}
+.proto-btn:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.site-nav a:focus-visible,.site-nav button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.site-nav.panel-open a:focus-visible,.site-nav.panel-open button:focus-visible{outline-color:var(--yellow)}
+
+/* ── This page ── */
+.lead-head{font-family:'Montserrat',sans-serif;font-size:12px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--blue);margin-bottom:8px}
+.sub-head{font-family:'Montserrat',sans-serif;font-size:24px;font-weight:800;line-height:1.15;letter-spacing:-0.015em;text-transform:uppercase;color:var(--ink)}
+.sol-part{margin-top:48px;padding-top:32px;border-top:1px solid var(--border)}
+.sol-part p:last-child,.approach-text p:last-child{margin-bottom:0}
+.hero-shot{display:flex;align-items:center;padding:112px 40px 48px 0;background:#fff}
+.hero-shot picture{display:block;width:100%}
+.hero-shot img,.shots img{display:block;width:100%;height:auto}
+.shots{max-width:1240px;margin:56px auto 0;padding:0 24px;display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
+.shot-caption{grid-column:1/-1;font-family:'PT Sans',sans-serif;font-size:14px;color:var(--ink-muted);margin:-24px auto 0;text-align:center;max-width:none}
+.help-table{margin-top:32px;font-size:16px;table-layout:fixed}
+.help-table th{font-size:12px;letter-spacing:0.1em}
+.team-notes p{margin-top:24px;margin-bottom:0}
+.outcome-grid.four{grid-template-columns:1fr 1fr}
+.outcome-grid.four .outcome-item p{margin-bottom:0}
+.small-print{font-size:13px;margin:40px 0 0}
+@media(max-width:1100px){.hero-left h1{font-size:44px}}
+@media(max-width:768px){
+  .hero{grid-template-columns:1fr;min-height:auto}
+  .hero-shot{display:block;padding:0 24px 40px}
+  .hero-left h1{font-size:40px}
+  .stat-band .stat-grid{grid-template-columns:1fr}
+  .stat-band .stat-cell,.stat-band .stat-cell:first-child{padding:28px 24px;border-right:none;border-bottom:1px solid rgba(255,255,255,0.25)}
+  .stat-band .stat-cell:last-child{border-bottom:none}
+  .approach-cards,.shots{grid-template-columns:1fr}
+  .overview-layout{grid-template-columns:1fr;gap:32px}
+  .sol-part.overview-layout{gap:16px}
+  .help-table th,.help-table td{padding:14px 12px}
+}
+</style>
+<link rel="stylesheet" href="a11y.css"/>
+<link rel="stylesheet" href="rdot-updates.css"/>
+<script src="a11y.js" defer></script>
+<script src="rdot-landing.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- ══ NAV ══ -->
+<header class="site-nav" id="siteNav">
+  <div class="nav-inner">
+    <a href="https://rdotcambridge.com" class="nav-wordmark" aria-label="Rashetda Cambridge, home">
+      <svg class="nav-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="64" height="64" aria-label="rdot"><path fill="#fedb00" d="M46.74,20.4h-26.34v59.07h1.39c3.37,0,6.11-2.74,6.11-6.11V27.9h14.12c3.37,0,6.11-2.74,6.11-6.11v-1.39h-1.39Z"/><path fill="#78b8e9" d="M78.21,20.4h-26.7v1.39c0,3.37,2.74,6.11,6.11,6.11h14.48v44.2h-24.46c-3.37,0-6.11,2.74-6.11,6.11v1.39h38.08V20.4h-1.4Z"/><path class="rc-dot" fill="#0C0C0C" d="M34.91,72.1c-2.07,0-3.75,1.68-3.75,3.75s1.68,3.75,3.75,3.75,3.75-1.68,3.75-3.75-1.69-3.75-3.75-3.75Z"/></svg>
+      <span class="nav-name">Rashetda Cambridge</span>
+    </a>
+    <button class="nav-hamburger" id="hamburger" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<div class="nav-panel" id="navPanel">
+  <div class="nav-panel-groups">
+    <div class="nav-panel-group" role="group" aria-labelledby="navGroupXD">
+      <p class="nav-panel-label" id="navGroupXD">Experience Design</p>
+      <div class="nav-panel-work">
+        <a href="att-payments-casestudy-rdot.html" class="current">AT&amp;T Payments</a>
+        <a href="att-casestudy-rdot.html">AT&amp;T Privacy</a>
+        <a href="avlino-casestudy-rdot.html#build-product" aria-label="Avlino, Experience Design">Avlino</a>
+        <a href="boa-casestudy-rdot.html">Bank of America</a>
+        <a href="ehe-casestudy-rdot.html#build-product" aria-label="EHE, Experience Design">EHE</a>
+      </div>
+    </div>
+    <div class="nav-panel-group" role="group" aria-labelledby="navGroupBD">
+      <p class="nav-panel-label" id="navGroupBD">Brand Development</p>
+      <div class="nav-panel-work">
+        <a href="andela-casestudy-rdot.html">Andela</a>
+        <a href="avlino-casestudy-rdot.html#build-brand" aria-label="Avlino, Brand Development">Avlino</a>
+        <a href="ctrax-casestudy-rdot.html">CTRAX</a>
+        <a href="ehe-casestudy-rdot.html#build-brand" aria-label="EHE, Brand Development">EHE</a>
+        <a href="midcoast-casestudy-rdot.html">Midcoast Energy</a>
+      </div>
+    </div>
+  </div>
+  <div class="nav-panel-links">
+    <a href="index.html">Home</a>
+    <a href="about-rdot.html">About</a>
+    <a href="mailto:rashetda@rdotcambridge.com">Contact</a>
+    <a href="https://www.linkedin.com/in/rashetdacambridge/" target="_blank" rel="noopener noreferrer" class="linkedin-btn">LinkedIn<span class="sr-new-tab"> (opens in a new tab)</span></a>
+  </div>
+</div>
+
+<!-- ══ HERO ══ -->
+<main id="main" tabindex="-1">
+<section class="hero">
+  <div class="hero-left">
+    <p class="hero-label">AT&amp;T &nbsp;·&nbsp; Case Study</p>
+    <h1>Making AutoPay <em>an Easy Yes</em></h1>
+    <p class="section-subtitle">Simple to turn on. Clear to turn off. Honest the whole way through.</p>
+    <p class="section-subtitle">The business wanted more customers on AutoPay. Customers saved $10 a month on each bill when they used it. Both sides came out ahead, so the job was never to push. The job was to make the choice clear.</p>
+    <a class="proto-btn" href="https://www.figma.com/proto/MLmNULzixqNqxJechfu2t0/?node-id=42-2174&amp;starting-point-node-id=42-2174&amp;page-id=42%3A2085&amp;scaling=scale-down-width&amp;hide-ui=1" target="_blank" rel="noopener">View the live prototype <span aria-hidden="true">&#8599;</span><span class="sr-new-tab"> (opens in a new tab)</span></a>
+  </div>
+  <div class="hero-shot">
+        <picture>
+          <source type="image/webp" srcset="payment-autopay-on-laptop-960.webp 960w, payment-autopay-on-laptop-1928.webp 1928w" sizes="(max-width: 768px) calc(100vw - 48px), 50vw">
+          <img src="payment-autopay-on-laptop.png" width="1928" height="1102" alt="Laptop showing the Payment center with AutoPay turned on" fetchpriority="high" decoding="sync">
+        </picture>
+  </div>
+</section>
+
+<!-- ══ STAT ROW ══ -->
+<section class="stat-band" aria-label="Key numbers">
+  <div class="stat-grid">
+    <div class="stat-cell accent">
+      <p class="stat-num">$10</p>
+      <p class="stat-label">saved every month, on each bill</p>
+    </div>
+    <div class="stat-cell">
+      <p class="stat-num">2</p>
+      <p class="stat-label">steps to turn AutoPay on</p>
+    </div>
+    <div class="stat-cell">
+      <p class="stat-num">1</p>
+      <p class="stat-label">module any team can use</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══ PROJECT DETAILS ══ -->
+<section class="cs-summary" aria-label="Project details">
+  <div class="container">
+    <div class="cs-summary-grid">
+      <div class="cs-summary-item"><p class="cs-summary-label">Role and team</p><p>Senior Product Designer, 2021. I worked closely with the Product Manager and the Architectural Engineer.</p>
+        <p style="margin-top:12px;">I was responsible for the entire Payments section and the entire Profile section, including the customer journeys in both. This case study focuses on one part of that work: AutoPay.</p>
+      </div>
+      <div class="cs-summary-item"><p class="cs-summary-label">Decision</p><p>Put AutoPay where customers already pay. Show the savings first. Say exactly what changes before anything changes.</p></div>
+      <div class="cs-summary-item"><p class="cs-summary-label">Methods</p><p>Button test and live A/B test.</p>
+        <!-- TODO: Add any other methods used, such as a flow audit or engineering reviews. -->
+      </div>
+      <div class="cs-summary-item"><p class="cs-summary-label">Impact</p><p>AutoPay became one clear pattern for turning on, changing, and turning off, built so other teams could pick it up.</p>
+        <!-- TODO: Add one result, such as AutoPay enrollment before and after. -->
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ OVERVIEW ══ -->
+<section id="overview">
+  <div class="container">
+    <p class="section-label fade-up">Overview</p>
+    <div class="overview-layout fade-up">
+      <h2 class="section-title">The Savings Were Real. <span class="section-title-italic">The Steps Were Not Clear.</span></h2>
+      <div>
+        <div class="overview-item">
+          <h3 class="lead-head">The business problem.</h3>
+          <p>The initiative was to move more customers to AutoPay. Asking louder would not do it. People do not hand over control of a payment they do not understand.</p>
+        </div>
+        <div class="overview-item">
+          <h3 class="lead-head">The customer problem.</h3>
+          <p>Customers had simple questions. When will you charge me? How much? Which card? Do I still owe this bill? What happens if I change my mind? If the screen does not answer those, the safe choice is to do nothing and miss the $10.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ APPROACH ══ -->
+<section id="approach" class="surface-bg">
+  <div class="container">
+    <p class="section-label fade-up">Approach</p>
+    <div class="overview-layout fade-up">
+      <h2 class="section-title">Simple to Start. <span class="section-title-italic">Honest to Stop.</span></h2>
+      <div class="approach-text">
+        <p>I set one rule for every screen. The customer should know what will happen, and when, before they select the button.</p>
+        <p>That rule applied in both directions. Turning AutoPay on had to be easy. Turning it off had to be just as clear.</p>
+      </div>
+    </div>
+  </div>
+  <div class="shots" role="group" aria-label="AutoPay off and on">
+        <picture>
+          <source type="image/webp" srcset="payment-autopay-off-800.webp 800w, payment-autopay-off-1600.webp 1600w" sizes="(max-width: 768px) calc(100vw - 48px), (max-width: 1288px) calc(50vw - 36px), 608px">
+          <img src="payment-autopay-off.png" width="1600" height="1678" alt="Payment center on desktop and mobile with AutoPay off" loading="lazy" decoding="async">
+        </picture>
+        <picture>
+          <source type="image/webp" srcset="payment-autopay-on-800.webp 800w, payment-autopay-on-1600.webp 1600w" sizes="(max-width: 768px) calc(100vw - 48px), (max-width: 1288px) calc(50vw - 36px), 608px">
+          <img src="payment-autopay-on.png" width="1600" height="1722" alt="Payment center on desktop and mobile with AutoPay on" loading="lazy" decoding="async">
+        </picture>
+    <p class="shot-caption">Same place, same layout. The only thing that changes is the state.</p>
+  </div>
+</section>
+
+<!-- ══ PATTERN EXPLORATIONS ══ -->
+<section id="patterns">
+  <div class="container">
+    <h2 class="section-title fade-up">Pattern <span class="section-title-italic">explorations</span></h2>
+    <ol class="approach-cards fade-up" role="list">
+      <li class="approach-card">
+        <p class="approach-card-num">1.</p>
+        <h3 class="approach-card-title">A separate setup flow.</h3>
+        <p class="approach-card-desc">Three full pages. It explained everything, but it pulled customers away from the bill they came to pay.</p>
+      </li>
+      <li class="approach-card">
+        <p class="approach-card-num">2.</p>
+        <h3 class="approach-card-title">One switch, no questions.</h3>
+        <p class="approach-card-desc">Fast, but it skipped the start date and the terms. Fast is not the same as clear.</p>
+      </li>
+      <li class="approach-card">
+        <p class="approach-card-num">3.</p>
+        <h3 class="approach-card-title">Setup inside the payment box.</h3>
+        <p class="approach-card-desc">Choose a payment method. Choose when to start. Done. The bill stays in view the whole time. This is the one that worked.</p>
+      </li>
+    </ol>
+    <!-- IMAGE MISSING: explorations.png goes here. Alt text: Three early options for setting up AutoPay -->
+  </div>
+</section>
+
+<!-- ══ SOLUTION ══ -->
+<section id="solution" class="surface-bg">
+  <div class="container">
+    <h2 class="section-title fade-up">Solution</h2>
+
+    <div class="sol-part overview-layout fade-up">
+      <h3 class="sub-head">Turning It On</h3>
+      <div>
+        <p>The switch sits right under the bill, next to the savings. Two steps open in the same box. The customer picks a payment method, then picks this bill, the next bill, or a date in the seven days up to the due date.</p>
+        <p>If the current bill is not covered, the screen says so before they agree. No one should find out from a late notice.</p>
+      </div>
+    </div>
+    <!-- IMAGE MISSING, left: autopay-setup-step-1.png. Alt text: Step 1, choose a payment method -->
+    <!-- IMAGE MISSING, right: autopay-setup-step-2.png. Alt text: Step 2, choose when to start -->
+
+    <div class="sol-part overview-layout fade-up">
+      <h3 class="sub-head">Living With It</h3>
+      <div>
+        <p>Once AutoPay is on, the page answers the questions people ask: the amount, the date, and the card. Changing any of them takes one link.</p>
+      </div>
+    </div>
+
+    <div class="sol-part overview-layout fade-up">
+      <h3 class="sub-head">Turning It Off</h3>
+      <div>
+        <p>This is where trust is won or lost. A pop up states what changes: you lose the $10 a month, you pay each bill yourself, and your payment methods stay saved. If the customer only needs a break, they can pause for one month.</p>
+        <p>Then it lets them go. No extra screens. No guilt.</p>
+      </div>
+    </div>
+    <!-- IMAGE MISSING: turn-off-autopay.png goes here. Alt text: Pop up that explains what changes when AutoPay is turned off -->
+    <!-- Caption to add with that image: The cost, the change, and the way out, all in one place. -->
+
+    <p class="fade-up" style="margin:48px 0 0;"><a class="proto-btn" href="https://www.figma.com/proto/MLmNULzixqNqxJechfu2t0/?node-id=42-2174&amp;starting-point-node-id=42-2174&amp;page-id=42%3A2085&amp;scaling=scale-down-width&amp;hide-ui=1" target="_blank" rel="noopener">View the live prototype <span aria-hidden="true">&#8599;</span><span class="sr-new-tab"> (opens in a new tab)</span></a></p>
+  </div>
+</section>
+
+<!-- ══ VALIDATION ══ -->
+<section id="validation">
+  <div class="container">
+    <p class="section-label fade-up">Validation</p>
+    <h2 class="section-title fade-up">Clear First. <span class="section-title-italic">Then Proven Live.</span></h2>
+    <div class="two-col fade-up">
+      <div class="card">
+        <h3>Button test.</h3>
+        <p>We compared two versions of the turn off pop up: one that made Keep AutoPay on stand out, and one that gave both buttons equal weight. The question was simple. Do people know what each choice does, and does either one feel pushed?</p>
+        <!-- TODO: Add the button test result, X of Y participants, and which version won. -->
+      </div>
+      <div class="card">
+        <h3>Live A/B test.</h3>
+        <p>We then tested the new AutoPay experience against the existing one with real customers. We looked at how many turned AutoPay on, and how many kept it on.</p>
+        <!-- TODO: Add the A/B result, the enrollment change, and how long the test ran. -->
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ WHO IT HELPS ══ -->
+<section id="who-it-helps" class="surface-bg">
+  <div class="container">
+    <h2 class="section-title fade-up" id="whoTitle">Who <span class="section-title-italic">It Helps</span></h2>
+    <table class="heuristic-table help-table fade-up" aria-labelledby="whoTitle">
+      <thead>
+        <tr><th scope="col">The customer</th><th scope="col">The business</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Saves $10 a month on each bill</td><td>More customers on AutoPay, which was the goal</td></tr>
+        <tr><td>Knows the amount, date, and card ahead of time</td><td>Payments that arrive on a set date</td></tr>
+        <tr><td>Can pause, change, or stop at any time</td><td>Customers who stay on because they understand it</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ══ BUILT FOR OTHER TEAMS ══ -->
+<section id="other-teams">
+  <div class="container team-notes">
+    <h2 class="section-title fade-up">Built for <span class="section-title-italic">Other Teams to Use</span></h2>
+    <p class="section-body fade-up"><strong>One module, every state.</strong> I did not design a single screen. I designed how a setting changes: off, on, starting later, paused, and turned off. Each state has its own message, icon, and next step.</p>
+    <p class="section-body fade-up"><strong>Made to be absorbed.</strong> Any team with a setting to turn on or off can use the same module. They change the words. The pattern holds.</p>
+    <p class="section-body fade-up"><strong>Working with architecture early.</strong> I brought the Architectural Engineer in before the design was final. The states in the design had to match the states in the system.</p>
+    <!-- TODO: Add one real example of a decision we made together. -->
+    <p class="section-body fade-up"><strong>Working with Product.</strong> The Product Manager owned the enrollment goal. I owned whether the customer understood what they agreed to.</p>
+    <!-- TODO: Add one moment when those two pulled against each other, and how we settled it. -->
+  </div>
+</section>
+
+<!-- ══ OUTCOMES ══ -->
+<section id="outcomes" class="surface-bg">
+  <div class="container">
+    <h2 class="section-title fade-up">Outcomes</h2>
+    <div class="outcome-grid four fade-up" style="margin-top:32px;">
+      <div class="outcome-item"><h3 class="lead-head">Simple.</h3><p>Two steps, without leaving the bill.</p></div>
+      <div class="outcome-item"><h3 class="lead-head">Transparent.</h3><p>The amount, date, and card are always in view.</p></div>
+      <div class="outcome-item"><h3 class="lead-head">Fair in both directions.</h3><p>Turning it off is as clear as turning it on.</p></div>
+      <div class="outcome-item"><h3 class="lead-head">Reusable.</h3><p>One module, open to any team.</p></div>
+    </div>
+    <!-- TODO: Add a number for enrollment, setup completion, or support calls. -->
+  </div>
+</section>
+
+<!-- ══ WHAT I LEARNED ══ -->
+<section id="learned">
+  <div class="container">
+    <h2 class="section-label fade-up">What I Learned</h2>
+    <p class="section-subtitle fade-up" style="margin-bottom:0;">People will say yes to AutoPay when they can see how to say no.</p>
+    <p class="small-print">Screens were recreated for this portfolio with sample data.</p>
+  </div>
+</section>
+
+<!-- ══ FOOTER ══ -->
+</main>
+<footer>
+  <div class="footer-top">
+    <div class="footer-work-section">
+      <div class="footer-work-groups">
+        <div class="footer-work-group" role="group" aria-labelledby="footGroupXD">
+          <p class="footer-label" id="footGroupXD">Experience Design</p>
+          <div class="footer-grid">
+            <a href="att-payments-casestudy-rdot.html">AT&amp;T Payments</a>
+            <a href="att-casestudy-rdot.html">AT&amp;T Privacy</a>
+            <a href="avlino-casestudy-rdot.html#build-product" aria-label="Avlino, Experience Design">Avlino</a>
+            <a href="boa-casestudy-rdot.html">Bank of America</a>
+            <a href="ehe-casestudy-rdot.html#build-product" aria-label="EHE, Experience Design">EHE</a>
+          </div>
+        </div>
+        <div class="footer-work-group" role="group" aria-labelledby="footGroupBD">
+          <p class="footer-label" id="footGroupBD">Brand Development</p>
+          <div class="footer-grid">
+            <a href="andela-casestudy-rdot.html">Andela</a>
+            <a href="avlino-casestudy-rdot.html#build-brand" aria-label="Avlino, Brand Development">Avlino</a>
+            <a href="ctrax-casestudy-rdot.html">CTRAX</a>
+            <a href="ehe-casestudy-rdot.html#build-brand" aria-label="EHE, Brand Development">EHE</a>
+            <a href="midcoast-casestudy-rdot.html">Midcoast Energy</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-pages-col">
+      <a href="index.html">Home</a>
+      <a href="about-rdot.html">About</a>
+      <a href="mailto:rashetda@rdotcambridge.com">Contact</a>
+      <a href="https://www.linkedin.com/in/rashetdacambridge/" target="_blank" rel="noopener noreferrer" class="linkedin-btn">LinkedIn<span class="sr-new-tab"> (opens in a new tab)</span></a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var nav       = document.getElementById('siteNav');
+  var hamburger = document.getElementById('hamburger');
+  var panel     = document.getElementById('navPanel');
+
+  hamburger.addEventListener('click', function(){
+    var open = panel.classList.toggle('open');
+    hamburger.classList.toggle('open', open);
+    nav.classList.toggle('panel-open', open);
+    document.body.style.overflow = open ? 'hidden' : '';
+  });
+
+  window.addEventListener('scroll', function(){
+    var max = document.body.scrollHeight - window.innerHeight;
+  });
+
+  var observer = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if (e.isIntersecting){ e.target.classList.add('visible'); observer.unobserve(e.target); }
+    });
+  }, { threshold: 0.07 });
+  document.querySelectorAll('.fade-up').forEach(function(el){ observer.observe(el); });
+})();
+</script>
+</body>
+</html>
