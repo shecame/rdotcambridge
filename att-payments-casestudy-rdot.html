@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <title>Making AutoPay an Easy Yes | AT&amp;T Payments | Rashetda Cambridge</title>
 <meta name="description" content="How I made AT&amp;T AutoPay simple to turn on and clear to turn off."/>
+<link rel="preload" as="image" href="Privacy-hero-1600.jpg" fetchpriority="high"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,600;0,700;0,800;1,300;1,400&family=PT+Sans:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet"/>
@@ -16,8 +17,8 @@
 .section-label{color:#004e7c}
 .section-title-italic{font-style:italic;text-transform:none;letter-spacing:0;color:#006699;display:block}
 .outcome-item::before{display:none}
-.hero{min-height:calc(100vh - 170px);display:grid;grid-template-columns:1fr 1fr;padding:0;overflow:hidden}
-.hero-left{display:flex;flex-direction:column;justify-content:center;padding:128px 40px 72px 72px;background:#fff;position:relative}
+.hero{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;padding:0;overflow:hidden}
+.hero-left{display:flex;flex-direction:column;justify-content:center;padding:144px 60px 80px 72px;background:#fff;position:relative}
 .hero-label{font-family:'Montserrat',sans-serif;font-size:13px;letter-spacing:0.18em;text-transform:uppercase;color:#004e7c;margin-bottom:28px;font-weight:700}
 .hero-left h1{font-family:'Montserrat',sans-serif;font-size:54px;line-height:1.0;font-weight:800;max-width:520px;margin-bottom:24px;text-transform:uppercase;letter-spacing:-0.02em;color:var(--ink)}
 .hero-left h1 em{font-style:italic;color:#006699;font-weight:300;text-transform:none;letter-spacing:0;display:block}
@@ -34,18 +35,18 @@
 .overview-item:first-child{border-top:1px solid var(--border)}
 .overview-item p{margin-bottom:0}
 
-/* ── Stat row: the AT&T hero stat cells, set as a full width row ── */
-.stat-band{padding:0;background:var(--ink)}
-.stat-band .stat-grid{grid-template-columns:repeat(3,1fr);gap:0;background:transparent}
-.stat-band .stat-cell{padding:36px 40px;background:transparent;border-right:1px solid rgba(255,255,255,0.25)}
-.stat-band .stat-cell:first-child{padding-left:72px}
-.stat-band .stat-cell:last-child{border-right:none}
-.stat-band .stat-cell .stat-label{font-weight:600;letter-spacing:0.1em;line-height:1.5;color:rgba(255,255,255,0.7)}
-.stat-band .stat-num,.stat-band .stat-label{max-width:none}
-.stat-band .stat-cell p{margin-bottom:0}
-.stat-band .stat-cell .stat-num{margin-bottom:8px}
-.stat-band .stat-cell.accent,.stat-band .stat-cell.accent:hover{background:#add3f1}
-.stat-band .stat-cell.accent .stat-num,.stat-band .stat-cell.accent .stat-label{color:#0C0C0C}
+/* ── Hero photo panel and stats, same as att-casestudy-rdot.html ── */
+.hero-right{background:linear-gradient(rgba(0,0,0,0.75),rgba(0,0,0,0.75)),url('Privacy-hero-1600.jpg') no-repeat center center;background-size:cover,cover;display:flex;flex-direction:column;justify-content:center;padding:144px 56px 80px;position:relative;overflow:hidden;min-height:100vh}
+.hero .stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;background:transparent}
+.hero .stat-cell{padding:44px 32px;background:transparent;border-right:1px solid rgba(255,255,255,0.25);transition:opacity .3s}
+.hero .stat-cell:last-child{border-right:none}
+.hero .stat-cell:hover{background:transparent;opacity:0.8}.hero .stat-cell.accent:hover{background:#FEDB00!important;opacity:1}.stat-cell.accent:hover{background:#FEDB00!important;opacity:1}
+.hero .stat-cell .stat-num{font-family:'Montserrat',sans-serif;font-size:48px;font-weight:800;line-height:1;color:#ffffff;margin-bottom:8px;letter-spacing:-0.03em}
+.hero .stat-cell .stat-label{font-family:'Montserrat',sans-serif;font-size:11px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:rgba(255,255,255,0.7);line-height:1.5}
+.hero .stat-cell.accent{background:#add3f1}
+.hero .stat-cell.accent .stat-num{color:#0C0C0C}
+.hero .stat-cell.accent .stat-label{color:#0C0C0C}
+.hero .stat-cell p{max-width:none}
 
 /* ── Prototype button, from the Andela and Bank of America pages ── */
 .linkedin-btn{position:relative}
@@ -61,11 +62,24 @@
 .sub-head{font-family:'Montserrat',sans-serif;font-size:24px;font-weight:800;line-height:1.15;letter-spacing:-0.015em;text-transform:uppercase;color:var(--ink)}
 .sol-part{margin-top:48px;padding-top:32px;border-top:1px solid var(--border)}
 .sol-part p:last-child,.approach-text p:last-child{margin-bottom:0}
-.hero-shot{display:flex;align-items:center;padding:112px 40px 48px 0;background:#fff}
-.hero-shot picture{display:block;width:100%}
-.hero-shot img,.shots img{display:block;width:100%;height:auto}
-.shots{max-width:1240px;margin:56px auto 0;padding:0 24px;display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
-.shot-caption{grid-column:1/-1;font-family:'PT Sans',sans-serif;font-size:14px;color:var(--ink-muted);margin:-24px auto 0;text-align:center;max-width:none}
+/* Slider, same as avlino-casestudy-rdot.html */
+.ps-marker:focus-visible,.ps-arrow:focus-visible{outline:2px solid #004e7c;outline-offset:4px}
+.ps-slider{margin:48px 0}
+.ps-controls{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:36px}
+.ps-markers,.ps-arrows{display:flex;gap:10px}
+.ps-marker,.ps-arrow{appearance:none;width:44px;height:44px;padding:0;border-radius:50%;border:1px solid #8A94A3;background:#fff;color:#004e7c;display:flex;align-items:center;justify-content:center;cursor:pointer;font-family:'Montserrat',sans-serif;font-size:12px;font-weight:700;transition:background .2s,color .2s,border-color .2s}
+.ps-marker:hover,.ps-arrow:not([aria-disabled="true"]):hover{border-color:#004e7c;background:#EEF1F5}
+.ps-marker[aria-current="true"]{background:#004e7c;border-color:#004e7c;color:#fff}
+.ps-arrow[aria-disabled="true"]{opacity:.4;cursor:default}
+.ps-viewport{overflow:hidden}
+.ps-viewport:focus-visible{outline:2px solid #004e7c;outline-offset:8px}
+.ps-track{display:flex;align-items:stretch;transition:transform .4s ease}
+.ps-slide{flex:0 0 100%;min-width:0;box-sizing:border-box;visibility:hidden;transition:visibility 0s linear .4s}
+.ps-slide.is-active{visibility:visible;transition-delay:0s}
+#approach .ps-slider{margin-bottom:0}
+.ps-slide picture{display:block;max-width:700px;margin:0 auto}
+.ps-slide img{display:block;width:100%;height:auto}
+@media(max-width:768px){.ps-slider{margin:32px 0}.ps-controls{margin-bottom:28px}}
 .help-table{margin-top:32px;font-size:16px;table-layout:fixed}
 .help-table th{font-size:12px;letter-spacing:0.1em}
 .team-notes p{margin-top:24px;margin-bottom:0}
@@ -75,12 +89,12 @@
 @media(max-width:1100px){.hero-left h1{font-size:44px}}
 @media(max-width:768px){
   .hero{grid-template-columns:1fr;min-height:auto}
-  .hero-shot{display:block;padding:0 24px 40px}
   .hero-left h1{font-size:40px}
-  .stat-band .stat-grid{grid-template-columns:1fr}
-  .stat-band .stat-cell,.stat-band .stat-cell:first-child{padding:28px 24px;border-right:none;border-bottom:1px solid rgba(255,255,255,0.25)}
-  .stat-band .stat-cell:last-child{border-bottom:none}
-  .approach-cards,.shots{grid-template-columns:1fr}
+  .hero-right{display:flex;min-height:auto;padding:0}
+  .hero .stat-grid{grid-template-columns:1fr}
+  .hero .stat-cell{padding:28px 24px;border-right:none;border-bottom:1px solid rgba(255,255,255,0.25)}
+  .hero .stat-cell:last-child{border-bottom:none}
+  .approach-cards{grid-template-columns:1fr}
   .overview-layout{grid-template-columns:1fr;gap:32px}
   .sol-part.overview-layout{gap:16px}
   .help-table th,.help-table td{padding:14px 12px}
@@ -148,28 +162,20 @@
     <p class="section-subtitle">The business wanted more customers on AutoPay. Customers saved $10 a month on each bill when they used it. Both sides came out ahead, so the job was never to push. The job was to make the choice clear.</p>
     <a class="proto-btn" href="https://www.figma.com/proto/MLmNULzixqNqxJechfu2t0/?node-id=42-2174&amp;starting-point-node-id=42-2174&amp;page-id=42%3A2085&amp;scaling=scale-down-width&amp;hide-ui=1" target="_blank" rel="noopener">View the live prototype <span aria-hidden="true">&#8599;</span><span class="sr-new-tab"> (opens in a new tab)</span></a>
   </div>
-  <div class="hero-shot">
-        <picture>
-          <source type="image/webp" srcset="payment-autopay-on-laptop-960.webp 960w, payment-autopay-on-laptop-1928.webp 1928w" sizes="(max-width: 768px) calc(100vw - 48px), 50vw">
-          <img src="payment-autopay-on-laptop.png" width="1928" height="1102" alt="Laptop showing the Payment center with AutoPay turned on" fetchpriority="high" decoding="sync">
-        </picture>
-  </div>
-</section>
-
-<!-- ══ STAT ROW ══ -->
-<section class="stat-band" aria-label="Key numbers">
-  <div class="stat-grid">
-    <div class="stat-cell accent">
-      <p class="stat-num">$10</p>
-      <p class="stat-label">saved every month, on each bill</p>
-    </div>
-    <div class="stat-cell">
-      <p class="stat-num">2</p>
-      <p class="stat-label">steps to turn AutoPay on</p>
-    </div>
-    <div class="stat-cell">
-      <p class="stat-num">1</p>
-      <p class="stat-label">module any team can use</p>
+  <div class="hero-right">
+    <div class="stat-grid">
+      <div class="stat-cell accent">
+        <p class="stat-num">$10</p>
+        <p class="stat-label">saved every month, on each bill</p>
+      </div>
+      <div class="stat-cell">
+        <p class="stat-num">2</p>
+        <p class="stat-label">steps to turn AutoPay on</p>
+      </div>
+      <div class="stat-cell">
+        <p class="stat-num">1</p>
+        <p class="stat-label">module any team can use</p>
+      </div>
     </div>
   </div>
 </section>
@@ -223,17 +229,35 @@
         <p>That rule applied in both directions. Turning AutoPay on had to be easy. Turning it off had to be just as clear.</p>
       </div>
     </div>
-  </div>
-  <div class="shots" role="group" aria-label="AutoPay off and on">
+    <div class="ps-slider fade-up" id="stepSlider" role="region" aria-roledescription="carousel" aria-label="Payment center: AutoPay off, AutoPay on">
+      <div class="ps-controls">
+        <div class="ps-markers">
+          <button type="button" class="ps-marker" aria-label="01, AutoPay off" aria-current="true">01</button>
+          <button type="button" class="ps-marker" aria-label="02, AutoPay on">02</button>
+        </div>
+        <div class="ps-arrows">
+          <button type="button" class="ps-arrow" data-dir="-1" aria-label="Previous image" aria-disabled="true"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 10H4M9 5l-5 5 5 5"/></svg></button>
+          <button type="button" class="ps-arrow" data-dir="1" aria-label="Next image"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></button>
+        </div>
+      </div>
+      <p class="sr-new-tab" aria-live="polite" id="stepStatus"></p>
+      <div class="ps-viewport" tabindex="0" role="group" aria-label="Images, use the left and right arrow keys">
+        <div class="ps-track">
+          <div class="ps-slide is-active" role="group" aria-roledescription="slide" aria-label="Image 01 of 02: AutoPay off">
         <picture>
-          <source type="image/webp" srcset="payment-autopay-off-800.webp 800w, payment-autopay-off-1600.webp 1600w" sizes="(max-width: 768px) calc(100vw - 48px), (max-width: 1288px) calc(50vw - 36px), 608px">
+          <source type="image/webp" srcset="payment-autopay-off-800.webp 800w, payment-autopay-off-1600.webp 1600w" sizes="(max-width: 748px) calc(100vw - 48px), 700px">
           <img src="payment-autopay-off.png" width="1600" height="1678" alt="Payment center on desktop and mobile with AutoPay off" loading="lazy" decoding="async">
         </picture>
+          </div>
+          <div class="ps-slide" role="group" aria-roledescription="slide" aria-label="Image 02 of 02: AutoPay on" inert>
         <picture>
-          <source type="image/webp" srcset="payment-autopay-on-800.webp 800w, payment-autopay-on-1600.webp 1600w" sizes="(max-width: 768px) calc(100vw - 48px), (max-width: 1288px) calc(50vw - 36px), 608px">
+          <source type="image/webp" srcset="payment-autopay-on-800.webp 800w, payment-autopay-on-1600.webp 1600w" sizes="(max-width: 748px) calc(100vw - 48px), 700px">
           <img src="payment-autopay-on.png" width="1600" height="1722" alt="Payment center on desktop and mobile with AutoPay on" loading="lazy" decoding="async">
         </picture>
-    <p class="shot-caption">Same place, same layout. The only thing that changes is the state.</p>
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -428,6 +452,65 @@
     });
   }, { threshold: 0.07 });
   document.querySelectorAll('.fade-up').forEach(function(el){ observer.observe(el); });
+})();
+
+(function(){
+  // Approach slider, same script as the Avlino page
+  (function(){
+    var root=document.getElementById('stepSlider');
+    if(!root) return;
+    var view=root.querySelector('.ps-viewport'), track=root.querySelector('.ps-track'), status=document.getElementById('stepStatus');
+    var slides=[].slice.call(root.querySelectorAll('.ps-slide')), markers=[].slice.call(root.querySelectorAll('.ps-marker')), arrows=[].slice.call(root.querySelectorAll('.ps-arrow'));
+    var at=0;
+    function go(n){
+      n=Math.max(0,Math.min(slides.length-1,n));
+      if(n===at) return;
+      at=n;
+      track.style.transform='translateX('+(-100*at)+'%)';
+      slides.forEach(function(s,i){ s.classList.toggle('is-active',i===at); s.inert=i!==at; });
+      markers.forEach(function(m,i){ if(i===at) m.setAttribute('aria-current','true'); else m.removeAttribute('aria-current'); });
+      arrows.forEach(function(a){ var to=at+Number(a.dataset.dir); a.setAttribute('aria-disabled',to<0||to>=slides.length); });
+      status.textContent=slides[at].getAttribute('aria-label');
+    }
+    markers.forEach(function(m,i){ m.addEventListener('click',function(){go(i)}); });
+    arrows.forEach(function(a){ a.addEventListener('click',function(){go(at+Number(a.dataset.dir))}); });
+    // On phones the images scroll sideways. A swipe or arrow key moves the image
+    // until it reaches an edge, then the slider takes over.
+    function canScroll(el,dir){
+      var box=el.closest('.ps-media');
+      if(!box) return false;
+      var max=box.scrollWidth-box.clientWidth;
+      return max>1 && (dir>0 ? box.scrollLeft<max-1 : box.scrollLeft>1);
+    }
+    root.addEventListener('keydown',function(e){
+      var dir=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;
+      if(!dir||e.altKey||e.ctrlKey||e.metaKey) return;
+      e.preventDefault();
+      var pic=slides[at].querySelector('.ps-media');
+      if(e.target===view&&pic&&canScroll(pic,dir)) pic.scrollLeft+=dir*120; else go(at+dir);
+    });
+    var start=null;
+    view.addEventListener('touchstart',function(e){
+      var t=e.touches[0];
+      start=e.touches.length===1?{x:t.clientX,y:t.clientY,next:!canScroll(e.target,1),prev:!canScroll(e.target,-1)}:null;
+    },{passive:true});
+    view.addEventListener('touchend',function(e){
+      if(!start) return;
+      var t=e.changedTouches[0], dx=t.clientX-start.x, dy=t.clientY-start.y, s=start;
+      start=null;
+      if(Math.abs(dx)<48||Math.abs(dx)<Math.abs(dy)*1.5) return;
+      if(dx<0&&s.next) go(at+1); else if(dx>0&&s.prev) go(at-1);
+    });
+    view.addEventListener('touchcancel',function(){ start=null; });
+  })();
+  // Load both images shortly before the slider is reached, so the next one is ready
+  var box=document.getElementById('stepSlider');
+  var near=new IntersectionObserver(function(e){
+    if(!e[0].isIntersecting) return;
+    near.disconnect();
+    box.querySelectorAll('img').forEach(function(img){ img.loading='eager'; });
+  },{rootMargin:'600px 0px'});
+  near.observe(box);
 })();
 </script>
 </body>
