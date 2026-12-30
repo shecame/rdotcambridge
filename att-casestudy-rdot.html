@@ -54,6 +54,14 @@
 .overview-item{display:flex;flex-direction:row;align-items:flex-start;gap:20px;padding:24px 0;border-bottom:1px solid var(--border)}
 .overview-item:first-child{border-top:1px solid var(--border)}
 @media(max-width:768px){.overview-layout{grid-template-columns:1fr}}
+/* Profile screens span the text column; the phone's shadow hangs into the gutter */
+.profile-shot{margin:48px -24px 0;padding:0 24px;overflow:hidden}
+.profile-shot img{display:block;width:102.588%;max-width:none;height:auto}
+/* Prototype button, same as the AT&T Payments page */
+.sr-new-tab{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.proto-btn{position:relative;display:inline-flex;align-items:center;gap:10px;padding:14px 22px;background:#fedb00;color:var(--ink);font-family:'Montserrat',sans-serif;font-size:12px;font-weight:700;letter-spacing:0.08em;line-height:1.65;text-transform:uppercase;text-decoration:none;border-radius:4px;transition:background .2s,color .2s}
+.proto-btn:hover{background:var(--ink);color:#fff}
+.proto-btn:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 </style>
 <style>
 /* Mobile stacking */
@@ -277,9 +285,13 @@
         <p>The table shifts into stacked modules. Each program becomes a contained section that expands to reveal detail. Same information, different spatial logic, readable at every screen size without a separate mobile design.</p>
       </div>
     </div>
-    <div class="fade-up" style="margin-top:48px;">
-      <img width="1600" height="4953" loading="lazy" decoding="async" src="ATT-image2.png" alt="AT&T Solution" style="width:100%;display:block;">
+    <div class="profile-shot fade-up">
+      <picture>
+        <source type="image/webp" srcset="att-profile-desktop-mobile-980.webp 980w, att-profile-desktop-mobile-1960.webp 1960w" sizes="(max-width: 768px) calc(103vw - 48px), (max-width: 1100px) calc(103vw - 147px), 981px">
+        <img src="att-profile-desktop-mobile.png" width="1960" height="2557" loading="lazy" decoding="async" alt="AT&amp;T Profile page on desktop and mobile, open to Privacy choices, with on and off toggles for each phone line and program">
+      </picture>
     </div>
+    <p class="fade-up" style="margin:48px 0;"><a class="proto-btn" href="https://www.figma.com/proto/MLmNULzixqNqxJechfu2t0/?node-id=269-5930&amp;starting-point-node-id=42-2174&amp;page-id=42%3A2085&amp;scaling=scale-down-width&amp;hide-ui=1" target="_blank" rel="noopener">View the live prototype <span aria-hidden="true">&#8599;</span><span class="sr-new-tab"> (opens in a new tab)</span></a></p>
     <p class="section-body fade-up" style="margin-top:24px;">I tested the hybrid table with customers on desktop and mobile. Each person had to find a privacy program, understand what they had agreed to, and change a setting. The test also checked the rule: no choice could look preferred over another.</p>
     <p class="section-body fade-up" style="margin-top:24px;">I tested the patterns with 15 customers on desktop and mobile. Those findings settled the debate between Legal and Product and decided which hybrid pattern we shipped.</p>
 
