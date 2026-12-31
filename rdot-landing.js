@@ -207,7 +207,9 @@
       dots.push(d); bar.appendChild(d);
     }
     for (var i = 0; i < views; i++) dot(i);
-    row.parentNode.insertBefore(bar, row.nextSibling);
+    /* Below the dark panel, on the white part of the page */
+    var box = row.closest('.hero-right') || row;
+    box.parentNode.insertBefore(bar, box.nextSibling);
     row.addEventListener('scroll', mark, { passive: true });
     window.addEventListener('resize', mark);
     mark();

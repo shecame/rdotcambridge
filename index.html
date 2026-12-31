@@ -160,7 +160,8 @@ html, body { margin:0; padding:0; overflow-x:hidden; }
   padding: 0;
   list-style: none;
 }
-.home-brands a {
+.home-brands a,
+.home-brands span {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
@@ -176,8 +177,24 @@ html, body { margin:0; padding:0; overflow-x:hidden; }
   white-space: nowrap;
   transition: background .2s, color .2s;
 }
+/* Brands without a case study: outline only, not a link */
+.home-brands span {
+  background: transparent;
+  border: 1.5px solid var(--ink);
+  cursor: default;
+  -webkit-user-select: none;
+  user-select: none;
+}
 .home-brands a:hover { background: var(--ink); color: #fff; }
 .home-brands a:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+
+/* Short screens: tighter, so the text stays clear of the header */
+@media (min-width: 769px) and (max-height: 820px) {
+  .home-title { font-size: min(54px, 5vw, 6.2vh); }
+  .home-sub { margin-top: 22px; }
+  .home-brands { margin-top: 20px; gap: 8px; }
+  .home-brands a, .home-brands span { min-height: 36px; padding: 0 16px; font-size: 12px; }
+}
 
 /* ── RESPONSIVE ──────────────────────────────────────────────── */
 @media (max-width: 768px) {
@@ -258,14 +275,18 @@ html, body { margin:0; padding:0; overflow-x:hidden; }
         Platforms
       </h1>
       <p class="home-sub">In fifteen years, I have built global teams, shaped research, and led design. I have set the vision and done the work for companies like</p>
-      <ul class="home-brands" role="list" aria-label="Case studies by brand">
+      <ul class="home-brands" role="list" aria-label="Brands">
         <li><a href="att-payments-casestudy-rdot.html">AT&amp;T</a></li>
         <li><a href="avlino-casestudy-rdot.html#build-product">Avlino</a></li>
         <li><a href="boa-casestudy-rdot.html">Bank of America</a></li>
         <li><a href="ehe-casestudy-rdot.html#build-product">EHE</a></li>
         <li><a href="andela-casestudy-rdot.html">Andela</a></li>
         <li><a href="ctrax-casestudy-rdot.html">CTRAX</a></li>
-        <li><a href="midcoast-casestudy-rdot.html">Midcoast Energy</a></li>
+        <li><a href="midcoast-casestudy-rdot.html">Midcoast</a></li>
+        <li><span>Comcast</span></li>
+        <li><span>Barclays</span></li>
+        <li><span>Ogilvy</span></li>
+        <li><span>Nickelodeon</span></li>
       </ul>
     </div>
   </div>
