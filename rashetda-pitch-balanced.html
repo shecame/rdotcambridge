@@ -165,6 +165,7 @@ a.logo{text-decoration:none;}
   .case-stat{background:none;border:none;padding:0 26px 0 0;margin-right:26px;border-right:1px solid var(--line);flex:1;min-width:0;}
   .case-stat:last-child{border-right:none;margin-right:0;padding-right:0;}
   .case-stat .stat-num{font-size:22px;}
+  .hero-panel .stat-range{font-size:clamp(17px,1.65vw,23px);line-height:1.5;}
   .case-stat .stat-label{font-size:11px;}
   .case-detail h4{font-size:13px;letter-spacing:1.5px;color:#006699;margin-bottom:10px;}
   .case-detail p{color:var(--muted);margin-bottom:22px;font-size:15.5px;}
@@ -254,7 +255,7 @@ a.logo{text-decoration:none;}
 /* Mobile stacking */
 @media(max-width:600px){.case-stats{flex-direction:column;gap:18px}.case-stat{border-right:none!important;margin-right:0!important;padding:0 0 18px!important;border-bottom:1px solid var(--line)}.case-stat:last-child{border-bottom:none;padding-bottom:0!important}.contact-links{flex-direction:column;gap:20px}.contact-links a{flex-direction:row;width:auto;gap:16px;text-align:left;white-space:normal}}
 @media(max-width:600px){.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.tab-btn{white-space:normal;line-height:1.25;font-size:10px;letter-spacing:0.3px;padding:9px 4px;border-radius:22px;display:flex;align-items:center;justify-content:center}}
-@media(max-width:600px){.hero-panel{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.hero-panel .stat-card{padding:20px 16px}.hero-panel .stat-num{font-size:30px}.hero-panel .stat-label{font-size:12px;margin-top:6px}}
+@media(max-width:600px){.hero-panel{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.hero-panel .stat-card{padding:20px 16px}.hero-panel .stat-num{font-size:30px}.hero-panel .stat-range{font-size:clamp(13px,4.1vw,20px)}.hero-panel .stat-label{font-size:12px;margin-top:6px}}
 </style>
 <link rel="stylesheet" href="a11y.css"/>
 <script src="a11y.js" defer></script>
@@ -309,7 +310,7 @@ a.logo{text-decoration:none;}
     </div>
     <div class="hero-panel reveal">
       <div class="stat-card">
-        <div class="stat-num" data-count="500" data-prefix="$" data-suffix="K">$0K</div>
+        <div class="stat-num stat-range">$500K – $1M</div>
         <div class="stat-label">Annual savings from platform consolidation, Liberty Mutual</div>
       </div>
       <div class="stat-card highlight">
@@ -317,7 +318,7 @@ a.logo{text-decoration:none;}
         <div class="stat-label">Years directing brand and UX strategy at scale</div>
       </div>
       <div class="stat-card">
-        <div class="stat-num" data-count="650" data-prefix="$" data-suffix="K">$0K</div>
+        <div class="stat-num stat-range">$650K – $1.2M</div>
         <div class="stat-label">Annual savings from research-driven vision, Bank of America</div>
       </div>
       <div class="stat-card">
@@ -565,7 +566,7 @@ const timeline = [
     "Facilitated executive-level alignment workshops, producing a cross-domain service blueprint."
   ]},
   {dates:"2021 — 2022", role:"Senior Product Design, Consumer Products", org:"AT&T", points:[
-    "Directed end-to-end design for wireless accounts, payment, and preference experiences.",
+    "Directed end-to-end design for wireless accounts, payment, and profile settings experiences.",
     "Led payment and AutoPay enhancements that drove a 22% increase in completion rates.",
     "Defined compliance standards for Privacy Preferences, eliminating dark patterns.",
     "Orchestrated cross-functional alignment among product, engineering, and accessibility leads."
@@ -610,7 +611,7 @@ const cases = [
   {
     org:"Liberty Mutual", tab:"Liberty Mutual",
     title:"Consolidating three tools into one Customer-to-Rep hub",
-    stats:[["$500K","Annual savings"],["3 to 1","Tools retired & unified"],["23%","Portal adoption increase"]],
+    stats:[["$500K – $1M","Annual savings"],["3 to 1","Tools retired & unified"],["23%","Portal adoption increase"]],
     problem:"Fragmented third-party tools across chat and call were creating inconsistent, costly experiences for reps and customers, with no unified system of record.",
     role:"Architected and directed the design strategy end-to-end, leading org-wide modernization and setting new interaction standards across business lines.",
     outcome:"Delivered a unified communication hub that retired three third-party tools, saved $500K annually, and influenced cross-department operations beyond design. A related IA redesign and new landing page pattern increased portal adoption from 46% to 69% of existing users."
@@ -618,7 +619,7 @@ const cases = [
   {
     org:"Bank of America", tab:"Bank of America",
     title:"A research-driven vision for enterprise applications",
-    stats:[["$650K","Annual savings"],["65+","moderated usability studies directed, Bank of America"],["3","Platforms redefined"]],
+    stats:[["$650K – $1.2M","Annual savings"],["65+","moderated usability studies directed, Bank of America"],["3","Platforms redefined"]],
     problem:"Enterprise applications, including the employee mobile app, VoIP systems, and support service portal, lacked a research-backed strategy for adoption and usability.",
     role:"Led UX research and strategy end-to-end, directing 65+ moderated sessions and integrating quantitative methods (usability studies, A/B testing, surveys) with qualitative insight.",
     outcome:"Defined a research-driven vision that improved adoption and delivered $650K in annual savings, while facilitating cross-functional workshops that aligned stakeholders around user needs."

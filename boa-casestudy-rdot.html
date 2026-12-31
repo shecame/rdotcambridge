@@ -877,8 +877,8 @@ footer a{text-decoration:none}
     <div class="section-label fade-up">What We Found</div>
     <h2 class="section-title fade-up">Heuristic<br/><span class="section-title-italic">Review</span></h2>
     <p class="section-subtitle fade-up">Where the survey said users were comfortable, the heuristic said the product was failing them. Four critical issues, six improvement areas, one success.</p>
-    <div class="table-scroll fade-up" tabindex="0" role="region" aria-label="Heuristic review table, scrolls sideways">
-    <table class="heuristic-table">
+    <div class="table-scroll fade-up" tabindex="0" role="region" aria-label="Heuristic review table">
+    <table class="stack-table heuristic-table">
       <thead>
         <tr>
           <th style="width:168px;">Principle</th>
@@ -889,16 +889,16 @@ footer a{text-decoration:none}
         </tr>
       </thead>
       <tbody>
-        <tr><td class="col-name">Visibility of status</td><td>Interface keeps users informed through appropriate feedback.</td><td style="text-align:center;color:var(--green);font-weight:700;">✓</td><td style="text-align:center;"><span class="badge badge-improv">Improve</span></td><td>Labeling hierarchy, spacing and size can be increased.</td></tr>
-        <tr><td class="col-name">Linguistic clarity</td><td>Interface uses user language, not internal jargon.</td><td style="text-align:center;color:var(--green);font-weight:700;">✓</td><td style="text-align:center;"><span class="badge badge-improv">Improve</span></td><td>Descriptions of printing terms needed for unfamiliar users.</td></tr>
-        <tr><td class="col-name">User control</td><td>Clearly marked action items; users can avoid getting stuck.</td><td style="text-align:center;color:var(--green);font-weight:700;">✓</td><td style="text-align:center;"><span class="badge badge-improv">Improve</span></td><td>Save as Draft, Submit, and Cancel need to stand out more clearly.</td></tr>
-        <tr><td class="col-name">Consistency &amp; standards</td><td>Follows internal and industry conventions; minimal cognitive load.</td><td style="text-align:center;color:var(--red);font-weight:700;">✗</td><td style="text-align:center;"><span class="badge badge-crit">Critical</span></td><td>Interface is not within current brand standards or UI patterns.</td></tr>
-        <tr><td class="col-name">Error prevention</td><td>System checks for error-prone conditions before user commits.</td><td style="text-align:center;color:var(--green);font-weight:700;">✓</td><td style="text-align:center;"><span class="badge badge-improv">Improve</span></td><td>Some areas not providing preventive notifications at point of input.</td></tr>
-        <tr><td class="col-name">Recognition over recall</td><td>User should not need to remember info across the interface.</td><td style="text-align:center;color:var(--green);font-weight:700;">✓</td><td style="text-align:center;"><span class="badge badge-improv">Improve</span></td><td>Navigation does not always prominently highlight current location.</td></tr>
-        <tr><td class="col-name">Flexibility &amp; efficiency</td><td>Design caters to both inexperienced and experienced users.</td><td style="text-align:center;color:var(--red);font-weight:700;">✗</td><td style="text-align:center;"><span class="badge badge-crit">Critical</span></td><td>Printing terminology needs descriptions; new users cannot understand requirements.</td></tr>
-        <tr><td class="col-name">Aesthetic integrity</td><td>Interface does not contain irrelevant or rarely-needed information.</td><td style="text-align:center;color:var(--red);font-weight:700;">✗</td><td style="text-align:center;"><span class="badge badge-crit">Critical</span></td><td>Requestor and Admin roles need separate screens; Admin visible during requestor flows.</td></tr>
-        <tr><td class="col-name">Helps users</td><td>Error messages in plain language, precise and constructive.</td><td style="text-align:center;color:var(--green);font-weight:700;">✓</td><td style="text-align:center;"><span class="badge badge-ok">Success</span></td><td>Error messaging is clear and constructive, a genuine strength.</td></tr>
-        <tr><td class="col-name">User support</td><td>Help documentation is easy to locate and search.</td><td style="text-align:center;color:var(--red);font-weight:700;">✗</td><td style="text-align:center;"><span class="badge badge-crit">Critical</span></td><td>No assistance aids can be located anywhere in the system.</td></tr>
+        <tr><td class="col-name">Visibility of status</td><td data-label="What it checks">Interface keeps users informed through appropriate feedback.</td><td data-label="Pass" style="text-align:center;color:var(--green);font-weight:700;">✓</td><td data-label="Rating" style="text-align:center;"><span class="badge badge-improv">Improve</span></td><td data-label="Finding">Labeling hierarchy, spacing and size can be increased.</td></tr>
+        <tr><td class="col-name">Linguistic clarity</td><td data-label="What it checks">Interface uses user language, not internal jargon.</td><td data-label="Pass" style="text-align:center;color:var(--green);font-weight:700;">✓</td><td data-label="Rating" style="text-align:center;"><span class="badge badge-improv">Improve</span></td><td data-label="Finding">Descriptions of printing terms needed for unfamiliar users.</td></tr>
+        <tr><td class="col-name">User control</td><td data-label="What it checks">Clearly marked action items; users can avoid getting stuck.</td><td data-label="Pass" style="text-align:center;color:var(--green);font-weight:700;">✓</td><td data-label="Rating" style="text-align:center;"><span class="badge badge-improv">Improve</span></td><td data-label="Finding">Save as Draft, Submit, and Cancel need to stand out more clearly.</td></tr>
+        <tr><td class="col-name">Consistency &amp; standards</td><td data-label="What it checks">Follows internal and industry conventions; minimal cognitive load.</td><td data-label="Pass" style="text-align:center;color:var(--red);font-weight:700;">✗</td><td data-label="Rating" style="text-align:center;"><span class="badge badge-crit">Critical</span></td><td data-label="Finding">Interface is not within current brand standards or UI patterns.</td></tr>
+        <tr><td class="col-name">Error prevention</td><td data-label="What it checks">System checks for error-prone conditions before user commits.</td><td data-label="Pass" style="text-align:center;color:var(--green);font-weight:700;">✓</td><td data-label="Rating" style="text-align:center;"><span class="badge badge-improv">Improve</span></td><td data-label="Finding">Some areas not providing preventive notifications at point of input.</td></tr>
+        <tr><td class="col-name">Recognition over recall</td><td data-label="What it checks">User should not need to remember info across the interface.</td><td data-label="Pass" style="text-align:center;color:var(--green);font-weight:700;">✓</td><td data-label="Rating" style="text-align:center;"><span class="badge badge-improv">Improve</span></td><td data-label="Finding">Navigation does not always prominently highlight current location.</td></tr>
+        <tr><td class="col-name">Flexibility &amp; efficiency</td><td data-label="What it checks">Design caters to both inexperienced and experienced users.</td><td data-label="Pass" style="text-align:center;color:var(--red);font-weight:700;">✗</td><td data-label="Rating" style="text-align:center;"><span class="badge badge-crit">Critical</span></td><td data-label="Finding">Printing terminology needs descriptions; new users cannot understand requirements.</td></tr>
+        <tr><td class="col-name">Aesthetic integrity</td><td data-label="What it checks">Interface does not contain irrelevant or rarely-needed information.</td><td data-label="Pass" style="text-align:center;color:var(--red);font-weight:700;">✗</td><td data-label="Rating" style="text-align:center;"><span class="badge badge-crit">Critical</span></td><td data-label="Finding">Requestor and Admin roles need separate screens; Admin visible during requestor flows.</td></tr>
+        <tr><td class="col-name">Helps users</td><td data-label="What it checks">Error messages in plain language, precise and constructive.</td><td data-label="Pass" style="text-align:center;color:var(--green);font-weight:700;">✓</td><td data-label="Rating" style="text-align:center;"><span class="badge badge-ok">Success</span></td><td data-label="Finding">Error messaging is clear and constructive, a genuine strength.</td></tr>
+        <tr><td class="col-name">User support</td><td data-label="What it checks">Help documentation is easy to locate and search.</td><td data-label="Pass" style="text-align:center;color:var(--red);font-weight:700;">✗</td><td data-label="Rating" style="text-align:center;"><span class="badge badge-crit">Critical</span></td><td data-label="Finding">No assistance aids can be located anywhere in the system.</td></tr>
       </tbody>
     </table>
     </div>
@@ -922,8 +922,8 @@ footer a{text-decoration:none}
     </div>
 
     <div class="bp2-wrap">
-    <div class="bp2-scroll" tabindex="0" role="region" aria-label="Service blueprint table, scrolls sideways">
-    <table>
+    <div class="bp2-scroll" tabindex="0" role="region" aria-label="Service blueprint table">
+    <table class="stack-table">
       <colgroup>
         <col class="c-label">
         <col class="c-phase"><col class="c-phase"><col class="c-phase">
@@ -945,37 +945,37 @@ footer a{text-decoration:none}
         <!-- Evidence -->
         <tr class="ev-row">
           <td class="lane-label">Evidence</td>
-          <td>SSOS request form<br>LOB job ticket</td>
-          <td>Email confirmation<br>File count notification</td>
-          <td>QDirect job queue<br>Print schedule</td>
-          <td>Printed materials<br>Kitting &amp; mailing items</td>
-          <td>Recon. email to LOB<br>Billing worksheet (Excel)</td>
-          <td>Report download<br>Charge-back record</td>
+          <td data-label="1. Request intake">SSOS request form<br>LOB job ticket</td>
+          <td data-label="2. Setup &amp; transfer">Email confirmation<br>File count notification</td>
+          <td data-label="3. Print production">QDirect job queue<br>Print schedule</td>
+          <td data-label="4. Fulfillment">Printed materials<br>Kitting &amp; mailing items</td>
+          <td data-label="5. Reconciliation">Recon. email to LOB<br>Billing worksheet (Excel)</td>
+          <td data-label="6. Reporting &amp; closure">Report download<br>Charge-back record</td>
         </tr>
 
         <!-- Customer journey -->
         <tr>
           <td class="lane-label" style="background:#E6F1FB">Customer<br>journey<em>LOB / requestor</em></td>
-          <td>
+          <td data-label="1. Request intake">
             <div class="box box-teal">Submits print or fulfillment job via SSOS form, or daily automated batch triggers</div>
             <span class="flag flag-warn">wizard flow needed</span>
           </td>
-          <td>
+          <td data-label="2. Setup &amp; transfer">
             <div class="box box-gray">Receives email with file count, the only available status update</div>
             <span class="flag flag-crit">no in-app visibility</span>
           </td>
-          <td class="empty">
+          <td data-label="3. Print production" class="empty">
             <div class="box box-gray">No access to production status or print queue</div>
             <span class="flag flag-crit">zero visibility</span>
           </td>
-          <td>
+          <td data-label="4. Fulfillment">
             <div class="box box-teal">Receives finished printed, kitted, or mailed output</div>
           </td>
-          <td>
+          <td data-label="5. Reconciliation">
             <div class="box box-gray">Receives reconciliation email and charge-back to LOB cost center</div>
             <span class="flag flag-warn">manual billing process</span>
           </td>
-          <td>
+          <td data-label="6. Reporting &amp; closure">
             <div class="box box-gray">Must request reports from staff, cannot self-serve</div>
             <span class="flag flag-crit">no self-service reporting</span>
           </td>
@@ -990,27 +990,27 @@ footer a{text-decoration:none}
         <!-- Frontstage: interface -->
         <tr>
           <td class="lane-label" style="background:#D7EAF8">Frontstage<em>SSOS interface</em></td>
-          <td>
+          <td data-label="1. Request intake">
             <div class="box box-teal">SSOS displays request form, admin and requestor views combined on same screen</div>
             <span class="flag flag-crit">role conflict</span>
           </td>
-          <td>
+          <td data-label="2. Setup &amp; transfer">
             <div class="box box-teal">Email notification sent to team with file count</div>
             <span class="flag flag-warn">email only, no in-app status</span>
           </td>
-          <td>
+          <td data-label="3. Print production">
             <div class="box box-crit">No connection to QDirect; production data fully siloed from SSOS</div>
             <span class="flag flag-crit">data silo</span>
           </td>
-          <td>
+          <td data-label="4. Fulfillment">
             <div class="box box-crit">No fulfillment tracking in SSOS; production calendar absent</div>
             <span class="flag flag-crit">manual workaround</span>
           </td>
-          <td>
+          <td data-label="5. Reconciliation">
             <div class="box box-warn">Billing worksheet generated via manual Excel manipulation, 2–4 hrs daily</div>
             <span class="flag flag-crit">critical time cost</span>
           </td>
-          <td>
+          <td data-label="6. Reporting &amp; closure">
             <div class="box box-teal">15 report types available, all manually generated and pulled by staff</div>
             <span class="flag flag-warn">no email / download option</span>
           </td>
@@ -1019,23 +1019,23 @@ footer a{text-decoration:none}
         <!-- Frontstage: technology -->
         <tr>
           <td class="lane-label" style="background:#D7EAF8">Technology<em>Systems in use</em></td>
-          <td>
+          <td data-label="1. Request intake">
             <div class="box box-purple">SSOS (Classic ASP · MS SQL 2012)<br>30 users · 4 bank sites</div>
           </td>
-          <td>
+          <td data-label="2. Setup &amp; transfer">
             <div class="box box-purple">QDirect → NotePad / Excel → SSOS<br>CashBag → Tecsys (1× daily manual)</div>
             <span class="flag flag-crit">no automation between systems</span>
           </td>
-          <td>
+          <td data-label="3. Print production">
             <div class="box box-purple">QDirect print control center<br>56 users · 1MM units/year</div>
           </td>
-          <td>
+          <td data-label="4. Fulfillment">
             <div class="box box-purple">Tecsys WMS + The Vault (separate)<br>11 users · 60K sq ft warehouse</div>
           </td>
-          <td>
+          <td data-label="5. Reconciliation">
             <div class="box box-purple">SSOS billing worksheet + Excel<br>CashBag AIT (~$5,500/mo)</div>
           </td>
-          <td>
+          <td data-label="6. Reporting &amp; closure">
             <div class="box box-purple">SSOS + Tecsys report writer<br>both require manual staff pull</div>
           </td>
         </tr>
@@ -1049,27 +1049,27 @@ footer a{text-decoration:none}
         <!-- Backstage -->
         <tr>
           <td class="lane-label" style="background:#E8EEF3">Backstage<em>Operations · Print<br>Fulfillment · Inventory</em></td>
-          <td>
+          <td data-label="1. Request intake">
             <div class="box box-warn">Request info stored in QDirect; partitions created; super users train new staff, no in-app guidance</div>
             <span class="flag flag-crit">knowledge dependency</span>
           </td>
-          <td>
+          <td data-label="2. Setup &amp; transfer">
             <div class="box box-crit">Data extracted from QDirect via NotePad &amp; Excel, then manually loaded into SSOS. Inventory team enters new items into Tecsys AND The Vault separately, up to 30 new items per day</div>
             <span class="flag flag-crit">duplicate manual entry</span>
           </td>
-          <td>
+          <td data-label="3. Print production">
             <div class="box box-warn">Files released in QDirect; print team reviews and queues jobs (2K–10K prints/day, up to 100K). Time entry for 30 team members entered manually</div>
             <span class="flag flag-crit">manual time tracking</span>
           </td>
-          <td>
+          <td data-label="4. Fulfillment">
             <div class="box box-warn">Print → kitting → mailing across sites. Staff emails each morning to check which sites can print if system is down. Tecsys and The Vault checked separately for stock</div>
             <span class="flag flag-warn">production calendar needed</span>
           </td>
-          <td>
+          <td data-label="5. Reconciliation">
             <div class="box box-warn">Team reconciles print job count against SSOS data. Fulfillment manually manipulates data monthly for CashBag charge-backs to LOBs</div>
             <span class="flag flag-crit">15 manual reconciliation projects</span>
           </td>
-          <td>
+          <td data-label="6. Reporting &amp; closure">
             <div class="box box-warn">Staff pulls LOB reports from Tecsys on request. Ops manager tracks data across 15 separate Excel workbooks</div>
             <span class="flag flag-warn">no delegation possible</span>
           </td>
@@ -1084,27 +1084,27 @@ footer a{text-decoration:none}
         <!-- Support processes -->
         <tr>
           <td class="lane-label" style="background:#FBEDEB">Support processes<em>Architecture · Compliance<br>Vendor management</em></td>
-          <td>
+          <td data-label="1. Request intake">
             <div class="box box-crit">SSOS on Classic ASP, not compliant with ADA/WCAG 2.1 or MRF (Monitoring Response &amp; Forensics) standards</div>
             <span class="flag flag-crit">compliance risk · Rec: Refresh → ASP.NET</span>
           </td>
-          <td>
+          <td data-label="2. Setup &amp; transfer">
             <div class="box box-crit">No automated integration between any systems. CashBag and SSOS both on MS SQL Server 2012, extended support ended 2022</div>
             <span class="flag flag-crit">tech debt · Rec: automate all data feeds</span>
           </td>
-          <td>
+          <td data-label="3. Print production">
             <div class="box box-crit">QDirect on CentOS OS, not supported by bank monitoring tools. Confidential print data not encrypted in transit or at rest. Only 1 external support person globally</div>
             <span class="flag flag-crit">security gap · Rec: Buy → v6.0 + IPP</span>
           </td>
-          <td>
+          <td data-label="4. Fulfillment">
             <div class="box box-warn">Tecsys vendor relationship difficult, slow defect response. Tecsys–Vault integration incomplete; full encryption not possible. Keyboard navigation broken (WCAG gap)</div>
             <span class="flag flag-warn">Rec: Update or Buy; engage vendor mgmt</span>
           </td>
-          <td>
+          <td data-label="5. Reconciliation">
             <div class="box box-crit">No ARM-managed access controls in QDirect. BTConverge data flows unregistered in BTConverge registry</div>
             <span class="flag flag-crit">access risk · Rec: consolidate CashBag into SSOS</span>
           </td>
-          <td>
+          <td data-label="6. Reporting &amp; closure">
             <div class="box box-warn">Tecsys report writer capability undertrained; SSOS reporting architecture on legacy stack, hard to extend</div>
             <span class="flag flag-warn">Rec: expand in-app reporting options</span>
           </td>
@@ -1119,22 +1119,22 @@ footer a{text-decoration:none}
         <!-- Future state -->
         <tr class="future-row">
           <td class="lane-label">Redesign recommendations</td>
-          <td>
+          <td data-label="1. Request intake">
             <div class="box box-green">Request Wizard: step-by-step guided form with pre-filled profiles for returning users. Role-split views: Requestor vs Admin separated. Migrate to ASP.NET; achieve full WCAG 2.1 A/AA compliance</div>
           </td>
-          <td>
-            <div class="box box-green">Automate QDirect → SSOS data feed; eliminate NotePad/Excel handoff entirely. Decommission CashBag AIT; consolidate into SSOS (save ~$5,500/mo). Automate Tecsys ↔ Vault inventory sync</div>
+          <td data-label="2. Setup &amp; transfer">
+            <div class="box box-green">Automate QDirect → SSOS data feed; eliminate NotePad/Excel handoff entirely. Decommission CashBag AIT; consolidate into SSOS (save ~$5,500/mo). Automate Tecsys ↔&#xFE0E; Vault inventory sync</div>
           </td>
-          <td>
+          <td data-label="3. Print production">
             <div class="box box-green">Production scheduling dashboard in SSOS hub pulling live QDirect data. Automated service alerts on equipment failure. QDirect upgrade to v6.0, web client, SSO flow, WCAG 2.0 compliance</div>
           </td>
-          <td>
+          <td data-label="4. Fulfillment">
             <div class="box box-green">Production calendar visible to all staff, no more morning emails. Tecsys customized user views to remove unused features. In-app + email notifications with user preference settings</div>
           </td>
-          <td>
+          <td data-label="5. Reconciliation">
             <div class="box box-green">Automated billing reconciliation, eliminate manual Excel charge-back. ARM-managed access controls for QDirect. CashBag data surfaced inline in SSOS dashboard</div>
           </td>
-          <td>
+          <td data-label="6. Reporting &amp; closure">
             <div class="box box-green">LOBs can self-pull reports from SSOS hub: email, download, and on-screen view. Centralized Support Services Hub delivers full end-to-end visibility for all roles and LOBs</div>
           </td>
         </tr>
@@ -1291,8 +1291,8 @@ footer a{text-decoration:none}
       </div>
       <!-- Coded prototypes: one page, two starting points -->
       <div class="proto-links">
-        <a class="proto-btn" href="boa-prototype-rdot.html#/cc" target="_blank" rel="noopener noreferrer">Open the Control Center <span aria-hidden="true">&#8599;</span><span class="sr-new-tab"> (opens in a new tab)</span></a>
-        <a class="proto-btn" href="boa-prototype-rdot.html#/" target="_blank" rel="noopener noreferrer">Open the Request Hub <span aria-hidden="true">&#8599;</span><span class="sr-new-tab"> (opens in a new tab)</span></a>
+        <a class="proto-btn" href="boa-prototype-rdot.html#/cc" target="_blank" rel="noopener noreferrer">Open the Control Center <span aria-hidden="true">&#8599;&#xFE0E;</span><span class="sr-new-tab"> (opens in a new tab)</span></a>
+        <a class="proto-btn" href="boa-prototype-rdot.html#/" target="_blank" rel="noopener noreferrer">Open the Request Hub <span aria-hidden="true">&#8599;&#xFE0E;</span><span class="sr-new-tab"> (opens in a new tab)</span></a>
       </div>
       <p class="outcome-body" style="margin-top:40px;">I tested the working prototype with users from all four roles: the super user, the data coordinator, the new user, and the operations lead. The test that mattered most was the new user. Could someone like Tabatha submit a request through the new wizard without finding a super user first? That was the proof the design reduced support dependency.</p>
       <p class="outcome-body" style="margin-top:16px;">Those sessions gave leadership the evidence to move forward with the integrated hub.</p>
