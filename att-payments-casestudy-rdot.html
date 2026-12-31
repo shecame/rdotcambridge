@@ -39,7 +39,7 @@
 
 /* ── Hero photo panel and stats, same as att-casestudy-rdot.html ── */
 .hero-right{background:linear-gradient(rgba(0,0,0,0.75),rgba(0,0,0,0.75)),url('Privacy-hero-1600.jpg') no-repeat center center;background-size:cover,cover;display:flex;flex-direction:column;justify-content:center;padding:144px 56px 80px;position:relative;overflow:hidden;min-height:100vh}
-.hero .stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;background:transparent}
+.hero .stat-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;background:transparent}
 .hero .stat-cell{padding:44px 32px;background:transparent;border-right:1px solid rgba(255,255,255,0.25);transition:opacity .3s}
 .hero .stat-cell:last-child{border-right:none}
 .hero .stat-cell:hover{background:transparent;opacity:0.8}.hero .stat-cell.accent:hover{background:#FEDB00!important;opacity:1}.stat-cell.accent:hover{background:#FEDB00!important;opacity:1}
@@ -49,6 +49,8 @@
 .hero .stat-cell.accent .stat-num{color:#0C0C0C}
 .hero .stat-cell.accent .stat-label{color:#0C0C0C}
 .hero .stat-cell p{max-width:none}
+.hero .stat-num{white-space:nowrap}
+.stat-pre{font-size:.4em;font-weight:700;letter-spacing:0}
 
 /* ── Prototype button, from the Andela and Bank of America pages ── */
 .linkedin-btn{position:relative}
@@ -61,6 +63,13 @@
 
 /* ── This page ── */
 .lead-head{font-family:'Montserrat',sans-serif;font-size:12px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--blue);margin-bottom:8px}
+.pattern-groups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:40px}
+.pattern-group{display:flex;flex-direction:column}
+.pattern-group.is-wide{grid-column:span 2}
+.pattern-group .lead-head{margin-bottom:0;padding-bottom:12px;border-bottom:1px solid var(--border)}
+.pattern-group .approach-cards{flex:1;grid-template-columns:minmax(0,1fr);margin:16px 0 0}
+.pattern-group.is-wide .approach-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+.approach-card.is-chosen{border:2px solid var(--page-accent);padding:27px 23px}
 .sub-head{font-family:'Montserrat',sans-serif;font-size:24px;font-weight:800;line-height:1.15;letter-spacing:-0.015em;text-transform:uppercase;color:var(--ink)}
 .sol-part{margin-top:48px;padding-top:32px;border-top:1px solid var(--border)}
 .sol-part p:last-child,.approach-text p:last-child{margin-bottom:0}
@@ -78,11 +87,11 @@
 .ps-track{display:flex;align-items:stretch;transition:transform .4s ease}
 .ps-slide{flex:0 0 100%;min-width:0;box-sizing:border-box;visibility:hidden;transition:visibility 0s linear .4s}
 .ps-slide.is-active{visibility:visible;transition-delay:0s}
-#approach .ps-slider{margin-bottom:0}
+#solution .ps-slider{margin-bottom:0}
 /* The visible screens span from the 01 button to the right arrow. In the 1600px files
    the screens run from 90.5px to 1507px, so the empty margins hang outside the column.
    The 24px gutter keeps the phone's shadow from being cut off. */
-#approach .ps-viewport{margin:0 -24px;padding:0 24px}
+#solution .ps-viewport{margin:0 -24px;padding:0 24px}
 .ps-slide img{display:block;width:112.955%;max-width:none;margin-left:-6.389%;height:auto}
 @media(max-width:768px){.ps-slider{margin:32px 0}.ps-controls{margin-bottom:28px}}
 .help-table{margin-top:32px;font-size:16px;table-layout:fixed}
@@ -91,15 +100,18 @@
 .outcome-grid.four{grid-template-columns:1fr 1fr}
 .outcome-grid.four .outcome-item p{margin-bottom:0}
 .small-print{font-size:13px;margin:40px 0 0}
+@media(max-width:1280px){.hero-right{padding-left:40px;padding-right:40px}.hero .stat-cell{padding:36px 20px}.hero .stat-cell .stat-num{font-size:38px}}
 @media(max-width:1100px){.hero-left h1{font-size:44px}}
+@media(max-width:960px){.hero-right{padding-left:20px;padding-right:20px}.hero .stat-cell{padding:28px 16px}.hero .stat-cell .stat-num{font-size:30px}}
 @media(max-width:768px){
   .hero{grid-template-columns:1fr;min-height:auto}
   .hero-left h1{font-size:40px}
   .hero-right{display:flex;min-height:auto;padding:0}
-  .hero .stat-grid{grid-template-columns:1fr}
-  .hero .stat-cell{padding:28px 24px;border-right:none;border-bottom:1px solid rgba(255,255,255,0.25)}
-  .hero .stat-cell:last-child{border-bottom:none}
-  .approach-cards{grid-template-columns:1fr}
+  .hero .stat-cell{padding:28px 16px 28px 24px}
+  .hero .stat-cell .stat-num{font-size:clamp(24px,8.2vw,44px)}
+  .approach-cards,.pattern-groups,.pattern-group.is-wide .approach-cards{grid-template-columns:minmax(0,1fr)}
+  .pattern-group.is-wide{grid-column:auto}
+  .pattern-groups{gap:32px}
   .overview-layout{grid-template-columns:1fr;gap:32px}
   .sol-part.overview-layout{gap:16px}
   .help-table th,.help-table td{padding:14px 12px}
@@ -170,16 +182,12 @@
   <div class="hero-right">
     <div class="stat-grid">
       <div class="stat-cell accent">
-        <p class="stat-num">$10</p>
-        <p class="stat-label">saved every month, on each bill</p>
+        <p class="stat-num">$120</p>
+        <p class="stat-label">saved a year on each bill</p>
       </div>
       <div class="stat-cell">
-        <p class="stat-num">2</p>
-        <p class="stat-label">steps to turn AutoPay on</p>
-      </div>
-      <div class="stat-cell">
-        <p class="stat-num">1</p>
-        <p class="stat-label">module any team can use</p>
+        <p class="stat-num"><span class="stat-pre">Up to</span> $240K</p>
+        <p class="stat-label">projected yearly savings in unpaid bills, per 10,000 accounts on AutoPay</p>
       </div>
     </div>
   </div>
@@ -238,6 +246,50 @@
         <p>That rule applied in both directions. Turning AutoPay on had to be easy. Turning it off had to be just as clear.</p>
       </div>
     </div>
+  </div>
+</section>
+
+<!-- ══ PATTERN EXPLORATIONS ══ -->
+<section id="patterns">
+  <div class="container">
+    <p class="section-label fade-up">Pattern explorations</p>
+    <h2 class="section-title fade-up">Three Ways to Say Yes. <span class="section-title-italic">One Kept the Bill in View.</span></h2>
+    <div class="pattern-groups fade-up">
+      <div class="pattern-group is-wide">
+        <h3 class="lead-head">What We Ruled Out</h3>
+        <ol class="approach-cards" role="list">
+          <li class="approach-card">
+            <p class="approach-card-num">1.</p>
+            <h4 class="approach-card-title">Full page setup.</h4>
+            <p class="approach-card-desc">It explained everything. It also took customers away from the bill they came to pay.</p>
+          </li>
+          <li class="approach-card">
+            <p class="approach-card-num">2.</p>
+            <h4 class="approach-card-title">One switch.</h4>
+            <p class="approach-card-desc">It was fast. It also skipped the start date and the terms.</p>
+          </li>
+        </ol>
+      </div>
+      <div class="pattern-group">
+        <h3 class="lead-head">What We Chose</h3>
+        <ol class="approach-cards" role="list" start="3">
+          <li class="approach-card is-chosen">
+            <p class="approach-card-num">3.</p>
+            <h4 class="approach-card-title">Setup inside the payment box.</h4>
+            <p class="approach-card-desc">Two steps, with the bill in view the whole time.</p>
+          </li>
+        </ol>
+      </div>
+    </div>
+    <!-- IMAGE MISSING: explorations.png goes here. Alt text: Three early options for setting up AutoPay -->
+  </div>
+</section>
+
+<!-- ══ SOLUTION ══ -->
+<section id="solution" class="surface-bg">
+  <div class="container">
+    <p class="section-label fade-up">Solution</p>
+    <h2 class="section-title fade-up">Easy to Start. Easy to Change. <span class="section-title-italic">Clear to Stop.</span></h2>
     <div class="ps-slider fade-up" id="stepSlider" role="region" aria-roledescription="carousel" aria-label="Payment center: AutoPay off, AutoPay on">
       <div class="ps-controls">
         <div class="ps-markers">
@@ -267,61 +319,27 @@
         </div>
       </div>
     </div>
-  </div>
-</section>
-
-<!-- ══ PATTERN EXPLORATIONS ══ -->
-<section id="patterns">
-  <div class="container">
-    <h2 class="section-title fade-up">Pattern <span class="section-title-italic">explorations</span></h2>
-    <ol class="approach-cards fade-up" role="list">
-      <li class="approach-card">
-        <p class="approach-card-num">1.</p>
-        <h3 class="approach-card-title">A separate setup flow.</h3>
-        <p class="approach-card-desc">Three full pages. It explained everything, but it pulled customers away from the bill they came to pay.</p>
-      </li>
-      <li class="approach-card">
-        <p class="approach-card-num">2.</p>
-        <h3 class="approach-card-title">One switch, no questions.</h3>
-        <p class="approach-card-desc">Fast, but it skipped the start date and the terms. Fast is not the same as clear.</p>
-      </li>
-      <li class="approach-card">
-        <p class="approach-card-num">3.</p>
-        <h3 class="approach-card-title">Setup inside the payment box.</h3>
-        <p class="approach-card-desc">Choose a payment method. Choose when to start. Done. The bill stays in view the whole time. This is the one that worked.</p>
-      </li>
-    </ol>
-    <!-- IMAGE MISSING: explorations.png goes here. Alt text: Three early options for setting up AutoPay -->
-  </div>
-</section>
-
-<!-- ══ SOLUTION ══ -->
-<section id="solution" class="surface-bg">
-  <div class="container">
-    <h2 class="section-title fade-up">Solution</h2>
 
     <div class="sol-part overview-layout fade-up">
-      <h3 class="sub-head">Turning It On</h3>
+      <h3 class="sub-head">Turn It On</h3>
       <div>
-        <p>The switch sits right under the bill, next to the savings. Two steps open in the same box. The customer picks a payment method, then picks this bill, the next bill, or a date in the seven days up to the due date.</p>
-        <p>If the current bill is not covered, the screen says so before they agree. No one should find out from a late notice.</p>
+        <p>Pick a payment method. Pick a start date. If this bill is not covered, the screen says so before you agree.</p>
       </div>
     </div>
     <!-- IMAGE MISSING, left: autopay-setup-step-1.png. Alt text: Step 1, choose a payment method -->
     <!-- IMAGE MISSING, right: autopay-setup-step-2.png. Alt text: Step 2, choose when to start -->
 
     <div class="sol-part overview-layout fade-up">
-      <h3 class="sub-head">Living With It</h3>
+      <h3 class="sub-head">Change It</h3>
       <div>
-        <p>Once AutoPay is on, the page answers the questions people ask: the amount, the date, and the card. Changing any of them takes one link.</p>
+        <p>Once AutoPay is on, the amount, date, and card are always in view. The date and the card can each be changed from there.</p>
       </div>
     </div>
 
     <div class="sol-part overview-layout fade-up">
-      <h3 class="sub-head">Turning It Off</h3>
+      <h3 class="sub-head">Turn It Off</h3>
       <div>
-        <p>This is where trust is won or lost. A pop up states what changes: you lose the $10 a month, you pay each bill yourself, and your payment methods stay saved. If the customer only needs a break, they can pause for one month.</p>
-        <p>Then it lets them go. No extra screens. No guilt.</p>
+        <p>One pop up says what you lose, what changes, and what stays saved. You can pause for a month instead, or turn it off right there.</p>
       </div>
     </div>
     <!-- IMAGE MISSING: turn-off-autopay.png goes here. Alt text: Pop up that explains what changes when AutoPay is turned off -->
@@ -360,7 +378,7 @@
         <tr><th scope="col">The customer</th><th scope="col">The business</th></tr>
       </thead>
       <tbody>
-        <tr><td>Saves $10 a month on each bill</td><td>More customers on AutoPay, which was the goal</td></tr>
+        <tr><td>Saves $10 a month on each bill. That is $120 a year.</td><td>More customers on AutoPay, which was the goal</td></tr>
         <tr><td>Knows the amount, date, and card ahead of time</td><td>Payments that arrive on a set date</td></tr>
         <tr><td>Can pause, change, or stop at any time</td><td>Customers who stay on because they understand it</td></tr>
       </tbody>
@@ -464,7 +482,7 @@
 })();
 
 (function(){
-  // Approach slider, same script as the Avlino page
+  // Solution slider, same script as the Avlino page
   (function(){
     var root=document.getElementById('stepSlider');
     if(!root) return;
