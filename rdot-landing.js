@@ -181,70 +181,35 @@
   });
 })();
 
-/* Stats on phones and tablets. Two show at a time. When a page has more
-   than two, this adds numbered buttons and arrows. Swiping also works. The
-   layout is in rdot-updates.css, section 4. */
+/* Stats on phones: two show at a time. When a page has more than two, swipe
+   for the rest. This adds the dots; the layout is in rdot-updates.css,
+   section 4. */
 (function(){
   var calm = window.matchMedia('(prefers-reduced-motion: reduce)');
-  function button(label, inner){
-    var b = document.createElement('button');
-    b.type = 'button'; b.setAttribute('aria-label', label); b.innerHTML = inner;
-    return b;
-  }
-  function arrow(d){
-    return '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + d + '"/></svg>';
-  }
   [].forEach.call(document.querySelectorAll('.hero .hero-right > div:first-child, .stats-row'), function(row){
-    var total = row.children.length;
+    var total = row.children.length, views = Math.ceil(total / 2), dots = [];
     if (total < 3) return;
-    var views = Math.ceil(total / 2), at = 0, nums = [];
-    var bar = document.createElement('div'), left = document.createElement('div'), right = document.createElement('div');
-    bar.className = 'st-controls';
+    var bar = document.createElement('div');
+    bar.className = 'st-dots';
     row.classList.add('st-row');
 
     function spot(i){ return Math.min(i * row.clientWidth, row.scrollWidth - row.clientWidth); }
-    function mark(i){
-      at = i;
-      nums.forEach(function(b, n){ n === i ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current'); });
-      prev.setAttribute('aria-disabled', i === 0);
-      next.setAttribute('aria-disabled', i === views - 1);
+    function mark(){
+      var at = 0;
+      dots.forEach(function(d, i){ if (Math.abs(spot(i) - row.scrollLeft) < Math.abs(spot(at) - row.scrollLeft)) at = i; });
+      dots.forEach(function(d, i){ i === at ? d.setAttribute('aria-current', 'true') : d.removeAttribute('aria-current'); });
     }
-    function go(i){
-      if (i < 0 || i >= views) return;
-      row.scrollTo({ left: spot(i), behavior: calm.matches ? 'instant' : 'smooth' });
+    function dot(i){
+      var d = document.createElement('button'), from = Math.min(i * 2 + 1, total - 1);
+      d.type = 'button';
+      d.setAttribute('aria-label', 'Show stats ' + from + ' and ' + (from + 1) + ' of ' + total);
+      d.addEventListener('click', function(){ row.scrollTo({ left: spot(i), behavior: calm.matches ? 'instant' : 'smooth' }); });
+      dots.push(d); bar.appendChild(d);
     }
-    for (var i = 0; i < views; i++) (function(i){
-      var from = Math.min(i * 2 + 1, total - 1), b = button('Show stats ' + from + ' and ' + (from + 1) + ' of ' + total, '0' + (i + 1));
-      b.addEventListener('click', function(){ go(i); });
-      nums.push(b); left.appendChild(b);
-    })(i);
-    var prev = button('Previous stats', arrow('M19 12H5M12 19l-7-7 7-7')), next = button('Next stats', arrow('M5 12h14M12 5l7 7-7 7'));
-    prev.addEventListener('click', function(){ go(at - 1); });
-    next.addEventListener('click', function(){ go(at + 1); });
-    right.appendChild(prev); right.appendChild(next);
-    bar.appendChild(left); bar.appendChild(right);
+    for (var i = 0; i < views; i++) dot(i);
     row.parentNode.insertBefore(bar, row.nextSibling);
-
-    row.addEventListener('scroll', function(){
-      var near = 0;
-      for (var i = 1; i < views; i++) if (Math.abs(spot(i) - row.scrollLeft) < Math.abs(spot(near) - row.scrollLeft)) near = i;
-      if (near !== at) mark(near);
-    }, { passive: true });
-    row.addEventListener('keydown', function(e){
-      if (!sliding() || (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft')) return;
-      e.preventDefault(); go(at + (e.key === 'ArrowRight' ? 1 : -1));
-    });
-    /* Only focusable where the slider shows */
-    function sliding(){ return getComputedStyle(bar).display !== 'none'; }
-    function fit(){
-      if (sliding()){
-        row.tabIndex = 0; row.setAttribute('role', 'group'); row.setAttribute('aria-label', 'Project stats, ' + total + ' in all');
-      } else {
-        row.removeAttribute('tabindex'); row.removeAttribute('role'); row.removeAttribute('aria-label'); row.scrollLeft = 0;
-      }
-    }
-    mark(0); fit();
-    window.addEventListener('resize', fit);
-    window.addEventListener('load', fit);
+    row.addEventListener('scroll', mark, { passive: true });
+    window.addEventListener('resize', mark);
+    mark();
   });
 })();

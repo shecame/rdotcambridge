@@ -98,16 +98,15 @@ footer a:focus-visible {
   max-width: 760px; margin: 0;
 }
 
-/* ── 4. HERO STATS ON PHONES AND TABLETS ───────────────────────────
-   Two stats show at a time: under the hero text on phones, beside it on
-   tablets. With three or more, the row slides. rdot-landing.js adds the buttons (.st-controls). */
-.st-controls { display: none; }
+/* ── 4. HERO STATS, PHONES ONLY ────────────────────────────────────
+   Two stats under the hero text. With three or more, swipe for the rest.
+   rdot-landing.js adds the dots (.st-dots). */
+.st-dots { display: none; }
 @media (max-width: 768px) {
   .hero { grid-template-columns: minmax(0, 1fr) !important; }
-  .hero .hero-right:has(.stat-cell, .av-hero-cell, .ehe-hero-cell) { display: flex !important; min-height: 0; }
-}
-@media (max-width: 1279px) {
-  .hero .hero-right:has(.stat-cell, .av-hero-cell, .ehe-hero-cell) { min-width: 0; padding: 0 !important; }
+  .hero .hero-right:has(.stat-cell, .av-hero-cell, .ehe-hero-cell) {
+    display: flex !important; min-height: 0; padding: 0 !important;
+  }
   .hero .hero-right > div:first-child {
     position: relative; z-index: 1;
     display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 0;
@@ -120,59 +119,30 @@ footer a:focus-visible {
   .hero .hero-right .stat-num, .hero .hero-right .av-hero-num, .hero .hero-right .ehe-hero-num {
     font-size: clamp(24px, 8.2vw, 44px); white-space: nowrap;
   }
-  /* Three or more: a row that slides, two in view */
-  .hero .hero-right > div:first-child:has(> :nth-child(3)) {
-    display: flex; overflow-x: auto; overscroll-behavior-x: contain;
-    scroll-snap-type: x mandatory; scrollbar-width: none;
-  }
-  .hero .hero-right > div:first-child::-webkit-scrollbar { display: none; }
-  .hero .hero-right > div:first-child:has(> :nth-child(3)) > div { flex: 0 0 50%; }
-  .hero .hero-right > div:first-child > :nth-child(odd) { scroll-snap-align: start; }
-  .st-row:focus-visible { outline: 2px solid #FEDB00; outline-offset: -4px; }
 
-  .hero-right .st-controls { display: flex; }
-  .st-controls {
-    position: relative; z-index: 1;
-    align-items: center; justify-content: space-between; gap: 16px;
-    padding: 16px 24px;
-  }
-  .hero-right .st-controls { border-top: 1px solid rgba(255,255,255,0.25); }
-  .st-controls > div { display: flex; gap: 10px; }
-  .st-controls button {
-    appearance: none; width: 44px; height: 44px; padding: 0; border-radius: 50%;
-    border: 1px solid #8A94A3; background: #fff; color: #004e7c;
-    display: flex; align-items: center; justify-content: center; cursor: pointer;
-    font-family: 'Montserrat', sans-serif; font-size: 12px; font-weight: 700;
-  }
-  .st-controls button[aria-current="true"] { background: #004e7c; border-color: #004e7c; color: #fff; }
-  .hero-right .st-controls button[aria-current="true"] { background: #add3f1; border-color: #add3f1; color: #0C0C0C; }
-  .st-controls button[aria-disabled="true"] { opacity: .4; cursor: default; }
-  .st-controls button:focus-visible { outline: 2px solid #004e7c; outline-offset: 4px; }
-  .hero-right .st-controls button:focus-visible { outline-color: #FEDB00; }
-}
-@media (min-width: 769px) and (max-width: 1279px) {
-  /* Equal halves, so a long title cannot squeeze the stats */
-  .hero:has(.stat-cell, .av-hero-cell, .ehe-hero-cell) { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-  .hero .hero-left h1 { white-space: normal !important; }
-  .hero .hero-right .stat-num, .hero .hero-right .av-hero-num, .hero .hero-right .ehe-hero-num { font-size: 34px; }
-}
-/* Stats further down a page (.stats-row) slide on phones only */
-@media (max-width: 768px) {
-  .stats-row:has(> :nth-child(3)) {
+  /* Three or more */
+  .hero .hero-right > div.st-row:first-child, .stats-row.st-row {
     display: flex; overflow-x: auto; overscroll-behavior-x: contain;
     scroll-snap-type: x mandatory; scrollbar-width: none;
   }
-  .stats-row::-webkit-scrollbar { display: none; }
-  .stats-row:has(> :nth-child(3)) > .stat {
-    flex: 0 0 50%; box-sizing: border-box; min-width: 0;
+  .st-row::-webkit-scrollbar { display: none; }
+  .hero .hero-right > .st-row > div, .stats-row.st-row > .stat { flex: 0 0 50%; }
+  .st-row > :nth-child(odd) { scroll-snap-align: start; }
+  .stats-row.st-row > .stat {
+    box-sizing: border-box; min-width: 0;
     border-bottom: none; border-right: 1px solid var(--border, #E2E2DC);
   }
-  .stats-row:has(> :nth-child(3)) > .stat:last-child { border-right: none; }
-  .stats-row > .stat:nth-child(odd) { scroll-snap-align: start; }
+  .stats-row.st-row > .stat:last-child { border-right: none; }
+  .st-row:focus-visible { outline: 2px solid #add3f1; outline-offset: -4px; }
   .stats-row.st-row:focus-visible { outline-color: #004e7c; }
-  .stats-row + .st-controls { display: flex; padding: 20px 0 0; }
-}
-/* Narrow tablets: a little more room for long titles beside the stats */
-@media (min-width: 769px) and (max-width: 840px) {
-  .hero:has(.stat-cell, .av-hero-cell, .ehe-hero-cell) .hero-left { padding-left: 48px !important; padding-right: 32px !important; }
+
+  .st-dots { position: relative; z-index: 1; display: flex; justify-content: center; padding: 6px 0; }
+  .st-dots button {
+    appearance: none; width: 28px; height: 28px; padding: 10px; border: 0;
+    background: #fff; background-clip: content-box; border-radius: 50%; opacity: .45; cursor: pointer;
+  }
+  .st-dots button[aria-current="true"] { opacity: 1; }
+  .st-dots button:focus-visible { outline: 2px solid currentColor; outline-offset: -4px; }
+  .hero-right .st-dots button { color: #fff; }
+  .stats-row + .st-dots button { background-color: #004e7c; color: #004e7c; }
 }
